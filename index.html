@@ -114,6 +114,7 @@
   .job p{color:var(--muted);font-size:.94rem;margin-top:.5rem}
 
   .skillgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+  @media (min-width:47rem){ .skillgrid{grid-template-columns:repeat(3,1fr)} }
   @media (max-width:46rem){ .skillgrid{grid-template-columns:1fr;gap:1.5rem} }
   .skillgrid h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
                 font-family:'Inter',sans-serif;font-weight:700}
@@ -126,6 +127,15 @@
   .fact h3{font-size:.97rem;font-family:'Inter',sans-serif;font-weight:600}
   .fact p{color:var(--muted);font-size:.9rem;margin-top:.35rem}
 
+  .certlist{list-style:none;display:grid;gap:.1rem;max-width:44rem}
+  .certlist li{display:grid;grid-template-columns:1fr auto;gap:.15rem 1rem;padding:.85rem 0;border-bottom:1px solid var(--rule)}
+  .certlist li:last-child{border-bottom:0}
+  .cname{font-size:.98rem;font-weight:500}
+  .cissuer{grid-column:1;font-size:.86rem;color:var(--muted)}
+  .cref{grid-column:1;font-size:.78rem;color:var(--faint);font-variant-numeric:tabular-nums}
+  .certlist a{grid-row:1/span 2;grid-column:2;font-size:.8rem;font-weight:600;color:var(--accent);
+              text-decoration:none;align-self:start;white-space:nowrap}
+  .certlist a:hover{text-decoration:underline}
   .contact a.mail{font-size:clamp(1.2rem,3vw,1.7rem);font-family:'Newsreader',Georgia,serif;
                   text-decoration:none;border-bottom:1px solid var(--rule)}
   .contact a.mail:hover{border-color:var(--accent);color:var(--accent)}
@@ -167,8 +177,9 @@
           <li><a href="#work"><span>02</span>Work</a></li>
           <li><a href="#experience"><span>03</span>Experience</a></li>
           <li><a href="#skills"><span>04</span>Skills</a></li>
-          <li><a href="#education"><span>05</span>Education</a></li>
-          <li><a href="#contact"><span>06</span>Contact</a></li>
+          <li><a href="#certifications"><span>05</span>Certifications</a></li>
+          <li><a href="#education"><span>06</span>Education</a></li>
+          <li><a href="#contact"><span>07</span>Contact</a></li>
         </ol>
       </nav>
     </div>
@@ -283,9 +294,9 @@
       <h2 class="h" id="exp-h">Experience</h2>
 
       <div class="job">
-        <span class="yr">2026 — 2027</span>
+        <span class="yr">Nov 2026 — Jan 2027</span>
         <div>
-          <h3>DevOps &amp; Platform Engineering Intern</h3>
+          <h3>Tools and Applications Intern</h3>
           <p class="org">MTN Uganda</p>
           <p>Platform operations alongside the infrastructure team.</p>
         </div>
@@ -303,7 +314,7 @@
       <div class="job">
         <span class="yr">2025 — present</span>
         <div>
-          <h3>Chief Operations Officer</h3>
+          <h3>Head of Operations</h3>
           <p class="org">Daguha Technologies</p>
           <p>Daily operations and operations meetings at a student company building a gigs and
              marketplace platform for East Africa.</p>
@@ -327,11 +338,44 @@
         <div><h3>Languages</h3><ul><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>Java</li><li>SQL</li></ul></div>
         <div><h3>Frameworks &amp; data</h3><ul><li>Next.js</li><li>React</li><li>Node.js</li><li>Express</li><li>Supabase</li><li>MySQL</li></ul></div>
         <div><h3>Tooling</h3><ul><li>Git</li><li>GitHub Actions</li><li>Vitest</li><li>Linux</li><li>Wireshark</li></ul></div>
+        <div><h3>Security &amp; data</h3><ul><li>Network security</li><li>Incident response</li><li>Malware analysis</li><li>Threat intelligence</li><li>Risk assessment</li><li>Data privacy</li></ul></div>
+        <div><h3>Also</h3><ul><li>AI agents</li><li>Microsoft Azure</li><li>Computer networking</li><li>English (professional)</li></ul></div>
       </div>
     </section>
 
-    <section id="education" aria-labelledby="edu-h">
+    <section id="certifications" aria-labelledby="cert-h">
       <p class="num">05</p>
+      <h2 class="h" id="cert-h">Certifications</h2>
+      <ul class="certlist">
+        <li><span class="cname">CSX Cybersecurity Fundamentals (CSXF)</span>
+          <span class="cissuer">Student Ambassador Program with IBM SkillsBuild</span>
+          <a href="https://www.credly.com/badges/71e8d7e4-3837-4627-8d06-d65a4c37fb69" target="_blank" rel="noopener">Verify on Credly ↗</a></li>
+        <li><span class="cname">Cisco Certified Network Associate — Networking</span>
+          <span class="cissuer">Cisco Networking Academy</span></li>
+        <li><span class="cname">IT Essentials 8</span>
+          <span class="cissuer">UCU — Cisco Networking Academy</span></li>
+        <li><span class="cname">Cybersecurity Fundamentals</span>
+          <span class="cissuer">ICT Authority, Kenya</span>
+          <span class="cref">ICTA-1786880931-7963-49751</span></li>
+        <li><span class="cname">Cybersecurity &amp; Emerging Trends Training</span>
+          <span class="cissuer">ICT Authority, Kenya</span>
+          <span class="cref">ICTA-1785732456-7944-49751</span></li>
+        <li><span class="cname">ICDL Certification</span>
+          <span class="cissuer">MTN Uganda</span>
+          <span class="cref">UG10003688</span></li>
+        <li><span class="cname">Getting Started with Cisco Packet Tracer</span>
+          <span class="cissuer">Cisco Networking Academy</span></li>
+        <li><span class="cname">AgentCon Mukono — AI Agents Developer Conference</span>
+          <span class="cissuer">Global AI Community · certificate of attendance</span></li>
+        <li><span class="cname">Tech Leadership &amp; Mentorship Workshop</span>
+          <span class="cissuer">CIO-CxO Digital Leadership Forum, NITA Uganda &amp; Ministry of ICT</span></li>
+        <li><span class="cname">Recess Industrial Training — Technician-Level Competence</span>
+          <span class="cissuer">UCU, Department of Computing &amp; Technology</span></li>
+      </ul>
+    </section>
+
+    <section id="education" aria-labelledby="edu-h">
+      <p class="num">06</p>
       <h2 class="h" id="edu-h">Education &amp; recognition</h2>
       <div class="facts">
         <div class="fact"><h3>BSc Computer Science</h3>
@@ -340,13 +384,13 @@
           <p>Amini Canopy or Crop Challenge, UCU Hackathon on Zindi — satellite imagery classification.</p></div>
         <div class="fact"><h3>Certifications</h3>
           <p>CSX Cybersecurity Fundamentals (CSXF); Cisco CCNA Networking; IT Essentials; MTN ACE Skilling Program.</p></div>
-        <div class="fact"><h3>Community</h3>
-          <p>Former President, UCU EAC Association. Attended AgentCon Mukono.</p></div>
+        <div class="fact"><h3>Leadership</h3>
+          <p>President, UCU EAC Association — East African Community for Youth Ambassadors Platform, Mar–Dec 2026. Youth collaboration and cross-border events.</p></div>
       </div>
     </section>
 
     <section id="contact" class="contact" aria-labelledby="contact-h">
-      <p class="num">06</p>
+      <p class="num">07</p>
       <h2 class="h" id="contact-h">Contact</h2>
       <div class="prose">
         <p>Backend or full-stack, remote or around Kampala and Mukono. Email is fastest.</p>
