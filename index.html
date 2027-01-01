@@ -49,7 +49,15 @@
   @media (max-width:46rem){ nav{display:none} }
 
   /* hero */
-  .hero{padding:5.5rem 0 3.5rem;border-bottom:1px solid var(--rule)}
+  .hero{padding:4.5rem 0 3.5rem;border-bottom:1px solid var(--rule)}
+  .hero-grid{display:grid;grid-template-columns:1fr 16rem;gap:3rem;align-items:start}
+  @media (max-width:52rem){ .hero-grid{grid-template-columns:1fr;gap:2rem} }
+  .portrait{width:16rem;height:16rem;border-radius:var(--radius);object-fit:cover;
+    border:1px solid var(--rule);background:var(--panel);filter:saturate(1.02)}
+  @media (max-width:52rem){ .portrait{width:11rem;height:11rem;order:-1} }
+  .avail{display:inline-flex;align-items:center;gap:.45rem;font-size:.78rem;font-weight:500;
+    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:.3rem .7rem;margin-bottom:1.25rem}
+  .avail i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
   .eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600}
   .hero h1{font-size:clamp(2.4rem,6vw,3.9rem);margin:1rem 0 1.25rem}
   .hero p.lead{font-size:clamp(1.02rem,2vw,1.18rem);color:var(--muted);max-width:40rem}
@@ -140,21 +148,28 @@
 
 <main id="main">
   <div class="wrap hero" id="top">
-    <p class="eyebrow">Backend &amp; web developer</p>
-    <h1>Computer Science student,<br/>building for a market the tutorials skip.</h1>
-    <p class="lead">
-      Final-year Computer Science at Uganda Christian University. I build web applications in
-      <strong>TypeScript, Next.js and Node</strong> — the most recent being a hostel-listing
-      platform for students around the UCU gate, with signed sessions, 44 tests and CI on every change.
-    </p>
-    <div class="meta">
-      <span>Mukono, Uganda</span>
-      <span>Open to internships</span>
-      <span>Remote or on-site</span>
-    </div>
-    <div class="cta">
-      <a class="btn" href="#work">See the work</a>
-      <a class="btn ghost" href="mailto:nyakahumacyrusp@gmail.com">Email me</a>
+    <div class="hero-grid">
+      <div>
+        <p class="avail"><i></i>Open to internships</p>
+        <p class="eyebrow">Backend &amp; web developer</p>
+        <h1>Computer Science student,<br/>building for a market the tutorials skip.</h1>
+        <p class="lead">
+          Final-year Computer Science at Uganda Christian University. I build web applications in
+          <strong>TypeScript, Next.js and Node</strong> — the most recent being a hostel-listing
+          platform for students around the UCU gate, with signed sessions, 44 tests and CI on every change.
+        </p>
+        <div class="meta">
+          <span>Mukono, Uganda</span>
+          <span>Remote or on-site</span>
+          <span>Available from January</span>
+        </div>
+        <div class="cta">
+          <a class="btn" href="#work">See the work</a>
+          <a class="btn ghost" href="mailto:nyakahumacyrusp@gmail.com">Email me</a>
+        </div>
+      </div>
+      <img class="portrait" src="images/portrait.jpg" width="560" height="560"
+           alt="Portrait of Nyakahuma Cyrus Peter"/>
     </div>
   </div>
 
