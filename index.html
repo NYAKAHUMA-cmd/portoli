@@ -92,7 +92,11 @@
   .prose strong{color:var(--ink);font-weight:500}
 
   /* work */
-  .work{display:block;text-decoration:none;border-radius:var(--r);padding:1rem 1.15rem;
+  .work{display:block;text-decoration:none;border-radius:var(--r);padding:1rem 1.15rem;min-height:9rem}
+  .work .shot{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:8px;border:1px solid var(--rule);
+        margin-bottom:.85rem;background:var(--panel)}
+  .work .shot img{width:100%;height:100%;object-fit:cover;display:block;transition:opacity .15s}
+  .work:hover .shot img{opacity:.9}
         margin:0 -1.15rem .75rem;transition:background .15s}
   .work:hover{background:var(--panel)}
   .work:last-of-type{margin-bottom:0}
@@ -230,6 +234,7 @@
       <h2 class="h" id="work-h">Selected work</h2>
 
       <a class="work reveal" href="https://mg-pied.vercel.app" target="_blank" rel="noopener">
+        <span class="shot"><img src="images/work/hostels.jpg" width="640" height="400" loading="lazy" alt="Mukono Hostel Grid home page"></span>
         <div class="work-top"><h3>Mukono Hostel Grid</h3><span class="yr">2026</span></div>
         <p>
           Listings platform for student hostels around the UCU gate. Filtered search, interest
@@ -244,6 +249,7 @@
       </a>
 
       <a class="work reveal" href="https://github.com/NYAKAHUMA-cmd/skill-bridge-uganda" target="_blank" rel="noopener">
+        <span class="shot"><img src="images/work/skillbridge.jpg" width="640" height="400" loading="lazy" alt="SkillBridge Uganda landing page"></span>
         <div class="work-top"><h3>SkillBridge Uganda</h3><span class="yr">2026</span></div>
         <p>
           Team e-learning platform with student, lecturer and employer portals, Node/Express over
@@ -256,6 +262,7 @@
       </a>
 
       <a class="work reveal" href="https://github.com/NYAKAHUMA-cmd/BLUEOCEAN" target="_blank" rel="noopener">
+        <span class="shot"><img src="images/work/blueocean.jpg" width="640" height="400" loading="lazy" alt="BlueOcean Care"></span>
         <div class="work-top"><h3>BlueOcean Care</h3><span class="yr">2026</span></div>
         <p>
           Site for an in-home care service in Kampala, for families arranging support for an elderly
@@ -267,6 +274,7 @@
       </a>
 
       <a class="work reveal" href="https://github.com/NYAKAHUMA-cmd/ARTEX-O" target="_blank" rel="noopener">
+        <span class="shot"><img src="images/work/artexo.jpg" width="640" height="400" loading="lazy" alt="ARTEX-O"></span>
         <div class="work-top"><h3>ARTEX-O</h3><span class="yr">2026</span></div>
         <p>
           Autonomous penetration-testing system in Go. Working against its scheduling and evidence
@@ -275,9 +283,17 @@
         <div class="tags"><span>Go</span><span>agents</span></div>
         <span class="view">Open repository ↗</span>
       </a>
+      <a class="work reveal" href="https://github.com/NYAKAHUMA-cmd/poster-studio" target="_blank" rel="noopener">
+        <span class="shot"><img src="images/work/poster.jpg" width="640" height="400" loading="lazy" alt="A poster produced in Poster Studio"></span>
+        <div class="work-top"><h3>Poster Studio</h3><span class="yr">2026</span></div>
+        <p>Offline poster generator: layered composition with Pillow, a Tkinter editor, reusable layout
+          schemas. Written because event posters were being redrawn from scratch each time.</p>
+        <div class="tags"><span>Python</span><span>Tkinter</span><span>Pillow</span></div>
+        <span class="view">Open repository ↗</span>
+      </a>
+
       <p class="also">
-        Also built: <a href="https://github.com/NYAKAHUMA-cmd/poster-studio" target="_blank" rel="noopener">Poster Studio</a>,
-        an offline Python/Tkinter poster generator, and
+        Also:
         <a href="https://github.com/NYAKAHUMA-cmd/MY-PORTFOLIO" target="_blank" rel="noopener">this site</a>,
         hand-written with no framework.
       </p>
