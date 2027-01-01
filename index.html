@@ -8,6 +8,11 @@
 <meta property="og:title" content="NYAKAHUMA CYRUS PETER — Backend &amp; Web Developer"/>
 <meta property="og:description" content="TypeScript, Next.js, Node. Computer Science student in Mukono, Uganda. Open to internships."/>
 <meta property="og:type" content="profile"/>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230c5f52'/%3E%3Ctext x='32' y='43' font-family='Georgia,serif' font-size='30' fill='%23faf8f4' text-anchor='middle'%3EN%3C/text%3E%3C/svg%3E"/>
+<link rel="canonical" href="https://nyakahumacyrusportfolio.netlify.app/"/>
+<meta property="og:url" content="https://nyakahumacyrusportfolio.netlify.app/"/>
+<meta property="og:image" content="https://nyakahumacyrusportfolio.netlify.app/images/mood/band.jpg"/>
+<meta name="twitter:card" content="summary_large_image"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet"/>
@@ -28,6 +33,7 @@
        font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
   a{color:inherit}
   h1,h2,h3{font-family:'Newsreader',Georgia,serif;font-weight:400;line-height:1.15;letter-spacing:-.015em}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
   .skip{position:absolute;left:-999px;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:99}
   .skip:focus{left:1rem;top:1rem}
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
@@ -46,7 +52,7 @@
   @media (max-width:60rem){ .me{width:6rem;height:6rem} }
   .eyebrow{font-size:.7rem;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);
            font-weight:700;margin-bottom:.55rem}
-  .name{font-size:1.95rem;line-height:1.04;letter-spacing:-.02em;font-weight:500}
+  .name{font-size:1.9rem;line-height:1.06;letter-spacing:-.02em;font-weight:500;text-wrap:balance}
   @media (max-width:60rem){ .name{font-size:1.8rem} }
   .roles{font-size:.8rem;color:var(--faint);margin-top:.5rem;letter-spacing:.02em}
   .pitch{color:var(--muted);margin-top:1.15rem;max-width:20.5rem;font-size:.95rem}
@@ -92,7 +98,7 @@
   .prose strong{color:var(--ink);font-weight:500}
 
   /* editorial imagery */
-  .band{margin:1.75rem 0 0;border-radius:var(--r);overflow:hidden;border:1px solid var(--rule);
+  .band{margin:1.75rem 0 1.75rem;border-radius:var(--r);overflow:hidden;
         background:var(--panel);position:relative}
   .band img{width:100%;height:clamp(150px,20vw,240px);object-fit:cover;display:block;
             filter:saturate(.92) contrast(1.02)}
@@ -100,10 +106,13 @@
                background:linear-gradient(to bottom,transparent 55%,color-mix(in srgb,var(--bg) 55%,transparent))}
   .two{display:grid;grid-template-columns:1fr 13rem;gap:2rem;align-items:start}
   @media (max-width:46rem){ .two{grid-template-columns:1fr;gap:1.25rem} }
-  .sideimg{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);
+  .sideimg{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);
            border:1px solid var(--rule);filter:saturate(.92) contrast(1.02)}
+  @media (max-width:46rem){ .sideimg{aspect-ratio:16/10} }
   .contactband{margin-top:1.5rem}
   .contactband img{height:clamp(120px,16vw,190px)}
+
+  .band + section{border-top:0}
 
   /* work */
   .work{display:block;text-decoration:none;border-radius:var(--r);padding:1rem 1.15rem;min-height:9rem}
@@ -123,9 +132,11 @@
   .tags{display:flex;flex-wrap:wrap;gap:.32rem;margin-top:.8rem}
   .tags span{font-size:.71rem;padding:.19rem .52rem;border-radius:999px;background:var(--accent-soft);
              color:var(--accent);font-weight:600}
-  .view{margin-top:.55rem;font-size:.84rem;font-weight:600;color:var(--accent);display:inline-block}
-  .view a{text-decoration:none;color:inherit}
-  .work:hover .view a{text-decoration:underline}
+  .links{display:flex;gap:1rem;margin-top:.6rem;font-size:.84rem;font-weight:600}
+  .links a{color:var(--accent);text-decoration:none}
+  .links a:hover{text-decoration:underline}
+  .work h3 a{text-decoration:none;color:inherit}
+  .work:hover h3 a{color:var(--accent)}
   .also{margin-top:1.35rem;font-size:.87rem;color:var(--muted);max-width:44rem}
   .also a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule-strong)}
   .also a:hover{border-color:var(--accent);color:var(--accent)}
@@ -142,7 +153,7 @@
   .job p{color:var(--muted);font-size:.92rem;margin-top:.4rem}
 
   /* skills */
-  .skillgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.75rem}
+  .skillgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(10.5rem,1fr));gap:1.75rem}
   @media (max-width:46rem){ .skillgrid{grid-template-columns:1fr;gap:1.35rem} }
   .skillgrid h3{font-size:.73rem;letter-spacing:.13em;text-transform:uppercase;color:var(--faint);
                 font-family:'Inter',sans-serif;font-weight:700}
@@ -179,9 +190,25 @@
   .contact .row a{color:var(--muted);text-decoration:none}
   .contact .row a:hover{color:var(--accent)}
 
+  .lb{border:0;padding:0;background:transparent;max-width:min(92vw,58rem)}
+  .lb::backdrop{background:rgba(20,18,14,.82)}
+  .lb img{display:block;max-width:100%;height:auto;border-radius:8px}
+  .lbc{position:absolute;top:-2.4rem;right:0;background:none;border:1px solid rgba(255,255,255,.35);
+       color:#fff;border-radius:999px;width:2rem;height:2rem;cursor:pointer}
   .reveal{opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
   .reveal.in{opacity:1;transform:none}
 </style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person",
+ "name":"Nyakahuma Cyrus Peter",
+ "jobTitle":"Backend and web developer",
+ "address":{"@type":"PostalAddress","addressLocality":"Mukono","addressCountry":"UG"},
+ "email":"mailto:nyakahumacyrusp@gmail.com",
+ "url":"https://nyakahumacyrusportfolio.netlify.app/",
+ "sameAs":["https://github.com/NYAKAHUMA-cmd","https://www.linkedin.com/in/nyakahuma-cyrus-peter-a437682a7/"],
+ "alumniOf":{"@type":"CollegeOrUniversity","name":"Uganda Christian University"},
+ "knowsAbout":["TypeScript","Next.js","Node.js","Python","SQL"]}
+</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -192,7 +219,7 @@
       <img class="me" src="images/portrait.jpg" srcset="images/portrait-small.jpg 175w, images/portrait.jpg 349w" sizes="120px" width="349" height="349" alt="Portrait of Nyakahuma Cyrus Peter"/>
       <div class="id">
         <p class="eyebrow">Backend &amp; web developer</p>
-        <h1 class="name">NYAKAHUMA<br/>CYRUS PETER</h1>
+        <h1 class="name">Nyakahuma Cyrus Peter</h1>
         <p class="roles">TypeScript · Next.js · Node</p>
       </div>
       <p class="pitch">Computer Science student in Mukono, Uganda. I build web backends and
@@ -243,85 +270,70 @@
           happens when a write fails, and whether a stranger can pick this up in six months.</strong>
         </p>
       </div>
-      <img class="sideimg" src="images/mood/about.jpg" width="736" height="920" loading="lazy" decoding="async" alt="">
+      <img class="sideimg" src="images/mood/about.jpg" width="736" height="920" decoding="async" alt="Warm abstract composition in the site palette">
       </div>
     </section>
 
     <figure class="band reveal">
-      <img src="images/mood/band.jpg" width="1400" height="420" loading="lazy" decoding="async"
-           alt="">
+      <img src="images/mood/band.jpg" width="1400" height="420" loading="lazy" decoding="async" alt="">
+      <figcaption class="vh">Abstract warm band separating the introduction from the work.</figcaption>
     </figure>
 
     <section id="work" aria-labelledby="work-h">
       <p class="num">02</p>
       <h2 class="h" id="work-h">Selected work</h2>
 
-      <a class="work reveal" href="https://mg-pied.vercel.app" target="_blank" rel="noopener">
-        <span class="shot"><img src="images/work/hostels.jpg" width="640" height="400" loading="lazy" alt="Mukono Hostel Grid home page"></span>
-        <div class="work-top"><h3>Mukono Hostel Grid</h3><span class="yr">2026</span></div>
-        <p>
-          Listings platform for student hostels around the UCU gate. Filtered search, interest
+      <article class="work reveal">
+        <span class="shot"><img src="images/work/hostels.jpg" width="640" height="400" loading="lazy" decoding="async" alt="Mukono Hostel Grid landing page showing hostel listings"></span>
+        <div class="work-top"><h3><a href="https://mg-pied.vercel.app" target="_blank" rel="noopener">Mukono Hostel Grid</a></h3><span class="yr">2026</span></div>
+        <p>Listings platform for student hostels around the UCU gate. Filtered search, interest
           requests, a report flow, and a role-scoped admin portal so an owner manages only their own
           listing. <em>Hard part:</em> the first version trusted a <code>localStorage</code> flag and
           the API accepted anonymous writes; sessions became signed httpOnly cookies verified per
           handler, with the rules extracted into pure, tested functions. Storing documents exposed a
-          five-second stale read after overwrite, fixed with timestamped pathnames.
-        </p>
+          five-second stale read after overwrite, fixed with timestamped pathnames.</p>
         <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Supabase</span><span>Vercel Blob</span><span>Vitest</span></div>
-        <span class="view">Open live site ↗ &nbsp;·&nbsp; <a href="https://github.com/NYAKAHUMA-cmd/MUKONO-HOSTEL-GRID" target="_blank" rel="noopener">source</a></span>
-      </a>
-
-      <a class="work reveal" href="https://github.com/NYAKAHUMA-cmd/skill-bridge-uganda" target="_blank" rel="noopener">
-        <span class="shot"><img src="images/work/skillbridge.jpg" width="640" height="400" loading="lazy" alt="SkillBridge Uganda landing page"></span>
-        <div class="work-top"><h3>SkillBridge Uganda</h3><span class="yr">2026</span></div>
-        <p>
-          Team e-learning platform with student, lecturer and employer portals, Node/Express over
+        <div class="links"><a href="https://mg-pied.vercel.app" target="_blank" rel="noopener">Open live site ↗</a> <a href="https://github.com/NYAKAHUMA-cmd/MUKONO-HOSTEL-GRID" target="_blank" rel="noopener">Source</a></div>
+      </article>
+      <article class="work reveal">
+        <span class="shot"><img src="images/work/skillbridge.jpg" width="640" height="400" loading="lazy" decoding="async" alt="SkillBridge Uganda landing page"></span>
+        <div class="work-top"><h3><a href="https://github.com/NYAKAHUMA-cmd/skill-bridge-uganda" target="_blank" rel="noopener">SkillBridge Uganda</a></h3><span class="yr">2026</span></div>
+        <p>Team e-learning platform with student, lecturer and employer portals, Node/Express over
           MySQL with JWT auth across three roles. <em>My part:</em> the API test harness and a pass
           over configuration, schema and seed data — the unexciting work that makes a codebase
-          reproducible for the next person.
-        </p>
+          reproducible for the next person.</p>
         <div class="tags"><span>Node.js</span><span>Express</span><span>MySQL</span><span>JWT</span></div>
-        <span class="view">Open repository ↗</span>
-      </a>
-
-      <a class="work reveal" href="https://blueoceanhealthcareservices.com/en/" target="_blank" rel="noopener">
-        <span class="shot"><img src="images/work/blueocean.jpg" width="640" height="400" loading="lazy" alt="BlueOcean Healthcare Services home page"></span>
-        <div class="work-top"><h3>BlueOcean Healthcare Services</h3><span class="yr">2026</span></div>
+        <div class="links"><a href="https://github.com/NYAKAHUMA-cmd/skill-bridge-uganda" target="_blank" rel="noopener">Repository ↗</a></div>
+      </article>
+      <article class="work reveal">
+        <span class="shot"><img src="images/work/blueocean.jpg" width="640" height="400" loading="lazy" decoding="async" alt="BlueOcean Healthcare Services home page"></span>
+        <div class="work-top"><h3><a href="https://blueoceanhealthcareservices.com/en/" target="_blank" rel="noopener">BlueOcean Healthcare Services</a></h3><span class="yr">2026</span></div>
         <p class="role">Assistant UI/UX · lead copywriter</p>
-        <p>
-          Home-care provider site in Burlington, Massachusetts. <em>What made it hard:</em> the
+        <p>Home-care provider site in Burlington, Massachusetts. <em>What made it hard:</em> the
           audience is a worried adult child on a phone, so the writing had to answer cost, coverage
           and "how soon" before a form appears — and the interface had to stay short enough that the
-          phone number is never more than a tap away.
-        </p>
+          phone number is never more than a tap away.</p>
         <div class="tags"><span>Copywriting</span><span>UI/UX</span></div>
-        <span class="view">Open live site ↗</span>
-      </a>
-
-      <a class="work reveal" href="https://github.com/NYAKAHUMA-cmd/poster-studio" target="_blank" rel="noopener">
-        <span class="shot"><img src="images/work/poster.jpg" width="640" height="400" loading="lazy" alt="A poster produced in Poster Studio"></span>
-        <div class="work-top"><h3>Poster Studio</h3><span class="yr">2026</span></div>
-        <p>Offline poster generator: layered composition with Pillow, a Tkinter editor, reusable layout
-          schemas. Written because event posters were being redrawn from scratch each time.</p>
+        <div class="links"><a href="https://blueoceanhealthcareservices.com/en/" target="_blank" rel="noopener">Open live site ↗</a></div>
+      </article>
+      <article class="work reveal">
+        <span class="shot"><img src="images/work/poster.jpg" width="640" height="400" loading="lazy" decoding="async" alt="A poster produced with Poster Studio"></span>
+        <div class="work-top"><h3><a href="https://github.com/NYAKAHUMA-cmd/poster-studio" target="_blank" rel="noopener">Poster Studio</a></h3><span class="yr">2026</span></div>
+        <p>Offline poster generator: layered composition with Pillow, a Tkinter editor, reusable
+          layout schemas. Written because event posters were being redrawn from scratch each time.</p>
         <div class="tags"><span>Python</span><span>Tkinter</span><span>Pillow</span></div>
-        <span class="view">Open repository ↗</span>
-      </a>
-
-      <a class="work reveal" href="https://github.com/NYAKAHUMA-cmd/ARTEX-O" target="_blank" rel="noopener">
-        <span class="shot"><img src="images/work/artexo.jpg" width="640" height="400" loading="lazy" alt=""></span>
-        <div class="work-top"><h3>ARTEX-O</h3><span class="yr">2026</span></div>
-        <p>
-          Autonomous penetration-testing system in Go. Working against its scheduling and evidence
-          handling, and reading it as a way into a codebase far larger than anything I have written.
-        </p>
+        <div class="links"><a href="https://github.com/NYAKAHUMA-cmd/poster-studio" target="_blank" rel="noopener">Repository ↗</a></div>
+      </article>
+      <article class="work reveal">
+        <span class="shot"><img src="images/work/artexo.jpg" width="640" height="400" loading="lazy" decoding="async" alt="Abstract backend imagery representing the ARTEX-O Go codebase"></span>
+        <div class="work-top"><h3><a href="https://github.com/NYAKAHUMA-cmd/ARTEX-O" target="_blank" rel="noopener">ARTEX-O</a></h3><span class="yr">2026</span></div>
+        <p>Autonomous penetration-testing system in Go. Working against its scheduling and evidence
+          handling, and reading it as a way into a codebase far larger than anything I have written.</p>
         <div class="tags"><span>Go</span><span>agents</span></div>
-        <span class="view">Open repository ↗</span>
-      </a>
-      <p class="also">
-        Also:
-        <a href="https://github.com/NYAKAHUMA-cmd/MY-PORTFOLIO" target="_blank" rel="noopener">this site</a>,
-        hand-written with no framework.
-      </p>
+        <div class="links"><a href="https://github.com/NYAKAHUMA-cmd/ARTEX-O" target="_blank" rel="noopener">Repository ↗</a></div>
+      </article>
+
+      <p class="also">Also: <a href="https://github.com/NYAKAHUMA-cmd/MY-PORTFOLIO" target="_blank" rel="noopener">this site</a>, hand-written with no framework.</p>
     </section>
 
     <section id="experience" aria-labelledby="exp-h">
@@ -450,7 +462,7 @@
       <h2 class="h" id="edu-h">Education &amp; recognition</h2>
       <div class="facts">
         <div class="fact"><h3>BSc Computer Science</h3>
-          <p>Uganda Christian University, 2025 — expected May 2028. CGPA 3.82/5.00 (76%, Second Class Upper).</p></div>
+          <p>Uganda Christian University, 2025 — expected May 2028. CGPA 3.82/5.00, Second Class Upper.</p></div>
         <div class="fact"><h3>1st place, private leaderboard</h3>
           <p>Amini Canopy or Crop Challenge, UCU Hackathon on Zindi — satellite imagery classification.</p></div>
         <div class="fact"><h3>Certifications</h3>
@@ -468,6 +480,7 @@
       </div>
       <figure class="band contactband">
         <img src="images/mood/contact.jpg" width="1200" height="380" loading="lazy" decoding="async" alt="">
+        <figcaption class="vh">Abstract warm band above the contact details.</figcaption>
       </figure>
       <p style="margin-top:1.25rem">
         <a class="mail" href="mailto:nyakahumacyrusp@gmail.com">nyakahumacyrusp@gmail.com</a>
@@ -484,10 +497,18 @@
   </main>
 </div>
 
+<dialog id="lb" class="lb">
+  <form method="dialog"><button class="lbc" aria-label="Close">✕</button></form>
+  <img id="lbi" alt="">
+</dialog>
+
+<noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 <script>
   (function(){
     var saved = localStorage.getItem('theme');
-    if (saved) document.documentElement.setAttribute('data-theme', saved);
+    if (saved === 'dark') document.documentElement.setAttribute('data-theme','dark');
+    else if (!saved && window.matchMedia('(prefers-color-scheme: dark)').matches)
+      document.documentElement.setAttribute('data-theme','dark');
   })();
   document.getElementById('theme').addEventListener('click', function(){
     var cur = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
@@ -510,6 +531,17 @@
     }, { rootMargin: '-45% 0px -50% 0px' });
     sections.forEach(s => io.observe(s));
   }
+
+  const lb = document.getElementById('lb'), lbi = document.getElementById('lbi');
+  document.querySelectorAll('a.shot').forEach(function(a){
+    a.addEventListener('click', function(ev){
+      ev.preventDefault();
+      lbi.src = a.getAttribute('href');
+      lbi.alt = a.getAttribute('aria-label') || '';
+      lb.showModal();
+    });
+  });
+  lb.addEventListener('click', function(e){ if (e.target === lb) lb.close(); });
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const items = document.querySelectorAll('.reveal');
