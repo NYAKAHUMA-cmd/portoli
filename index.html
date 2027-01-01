@@ -44,10 +44,10 @@
   .id img{width:5.5rem;height:5.5rem;border-radius:50%;object-fit:cover;object-position:50% 32%;
           border:2px solid var(--panel);background:var(--panel);flex:none;
           box-shadow:0 0 0 1px var(--rule),0 2px 10px rgba(0,0,0,.06)}
-  .name{font-size:1.6rem;line-height:1.12;letter-spacing:.005em;font-weight:500}
-  @media (max-width:60rem){ .name{font-size:1.5rem} }
+  .name{font-size:2rem;line-height:1.02;letter-spacing:-.01em;font-weight:500}
+  @media (max-width:60rem){ .name{font-size:1.9rem} }
   .role{color:var(--accent);font-weight:600;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;margin-top:.6rem}
-  .pitch{color:var(--muted);margin-top:1rem;max-width:20rem;font-size:.97rem}
+  .pitch{color:var(--muted);margin-top:1.1rem;max-width:21rem;font-size:.97rem}
   .pitch strong{color:var(--ink);font-weight:500}
   .avail{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.1rem;padding:.28rem .65rem;
          border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.76rem;font-weight:600}
@@ -130,6 +130,23 @@
   .fact h3{font-size:.97rem;font-family:'Inter',sans-serif;font-weight:600}
   .fact p{color:var(--muted);font-size:.9rem;margin-top:.35rem}
 
+  .certgrid{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;max-width:46rem}
+  .certgrid li{display:flex;flex-direction:column;gap:.35rem;border:1px solid var(--rule);border-radius:var(--r);
+               padding:.6rem;background:var(--panel)}
+  .certgrid img{width:100%;height:96px;object-fit:cover;border-radius:6px;border:1px solid var(--rule)}
+  .certgrid a{text-decoration:none}
+  .certgrid a:hover img{opacity:.88}
+  .certgrid .cname{font-size:.86rem;font-weight:600;line-height:1.3;grid-column:auto}
+  .certgrid .cissuer{font-size:.76rem;color:var(--muted);grid-column:auto}
+  .cverify{font-size:.74rem;color:var(--accent);font-weight:600}
+  @media (max-width:34rem){ .certgrid{grid-template-columns:1fr} }
+  .also{margin-top:1.5rem;font-size:.88rem;color:var(--muted)}
+  .also a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--rule)}
+  .also a:hover{border-color:var(--accent);color:var(--accent)}
+  .me{width:4.5rem;height:4.5rem;border-radius:50%;object-fit:cover;object-position:50% 32%;
+      border:2px solid var(--panel);box-shadow:0 0 0 1px var(--rule);margin-bottom:1.4rem;display:block}
+  .eyebrow{font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:.5rem}
+  .roles{font-size:.82rem;color:var(--muted);margin-top:.4rem;letter-spacing:.02em}
   .certlist{list-style:none;display:grid;gap:.1rem;max-width:44rem}
   .certlist li{display:grid;grid-template-columns:1fr auto 96px;gap:.15rem 1rem;padding:.85rem 0;border-bottom:1px solid var(--rule)}
   .certlist li:last-child{border-bottom:0}
@@ -162,21 +179,16 @@
 <div class="shell">
   <aside>
     <div>
+      <img class="me" src="images/portrait-small.jpg" srcset="images/portrait-small.jpg 160w, images/portrait.jpg 320w" sizes="72px" width="320" height="320" alt="Portrait of Nyakahuma Cyrus Peter"/>
       <div class="id">
-        <img src="images/portrait-small.jpg"
-             srcset="images/portrait-small.jpg 160w, images/portrait.jpg 320w"
-             sizes="88px" width="320" height="320"
-             loading="eager" fetchpriority="high" decoding="async"
-             alt="Portrait of Nyakahuma Cyrus Peter"/>
-        <div>
-          <h1 class="name">NYAKAHUMA<br/>CYRUS PETER</h1>
-          <p class="role">Backend &amp; web</p>
-        </div>
+        <p class="eyebrow">Backend &amp; web developer</p>
+        <h1 class="name">NYAKAHUMA<br/>CYRUS PETER</h1>
+        <p class="roles">TypeScript · Next.js · Node</p>
       </div>
-      <p class="pitch">Computer Science student in Mukono. Builds web applications in
-        <strong>TypeScript, Next.js and Node</strong>, with a bias toward authorisation,
-        failure handling and code someone can inherit.</p>
-      <p class="avail"><i></i>Open to internships</p>
+      <p class="pitch">Computer Science student in Mukono, Uganda. I build web backends and
+        interfaces that hold up under real use — <strong>auth, tests, CI</strong>, and code the next
+        person can inherit.</p>
+      <p class="avail"><i></i>Open to internships · from January 2027</p>
 
       <nav aria-label="Sections">
         <ol>
@@ -207,19 +219,14 @@
       <h2 class="h" id="about-h">About</h2>
       <div class="prose">
         <p>
-          I am a Computer Science student at Uganda Christian University and currently a Tools and Applications
-          intern at MTN Uganda. Before that I spent a term as a backend developer
-          on a team e-learning platform, and I run operations for a student company building a gigs
+          I am a Computer Science student at Uganda Christian University and currently a Tools and
+          Applications intern at MTN Uganda. Before that I spent a term as a backend developer on a
+          team e-learning platform, and I run operations for a student company building a gigs
           marketplace for East Africa.
         </p>
         <p>
           The work I care about is the unglamorous half: <strong>who is allowed to do what, what
           happens when a write fails, and whether a stranger can pick this up in six months.</strong>
-          My hostels project is the clearest version of that — role-scoped sessions, an explicit
-          listing lifecycle, and a decisions log that records what each choice cost.
-        </p>
-        <p>
-          I would rather ship something small that holds than something wide that demos once.
         </p>
       </div>
     </section>
@@ -239,17 +246,7 @@
           five-second stale read after overwrite, fixed with timestamped pathnames.
         </p>
         <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Supabase</span><span>Vercel Blob</span><span>Vitest</span></div>
-        <span class="view">Open live site ↗</span>
-      </a>
-
-      <a class="work reveal" href="https://github.com/NYAKAHUMA-cmd/MUKONO-HOSTEL-GRID" target="_blank" rel="noopener">
-        <div class="work-top"><h3>Hostel Grid — source</h3><span class="yr">2026</span></div>
-        <p>
-          The repository behind the above: 56 tests, CI on every pull request, twelve written
-          architecture decisions and a limitations list that names what is still missing.
-        </p>
-        <div class="tags"><span>TypeScript</span><span>GitHub Actions</span></div>
-        <span class="view">Open repository ↗</span>
+        <span class="view">Open live site ↗ &nbsp;·&nbsp; <a href="https://github.com/NYAKAHUMA-cmd/MUKONO-HOSTEL-GRID" target="_blank" rel="noopener">source</a></span>
       </a>
 
       <a class="work reveal" href="https://github.com/NYAKAHUMA-cmd/skill-bridge-uganda" target="_blank" rel="noopener">
@@ -275,16 +272,6 @@
         <span class="view">Open repository ↗</span>
       </a>
 
-      <a class="work reveal" href="https://github.com/NYAKAHUMA-cmd/poster-studio" target="_blank" rel="noopener">
-        <div class="work-top"><h3>Poster Studio</h3><span class="yr">2026</span></div>
-        <p>
-          Offline poster generator: layered composition with Pillow, a Tkinter editor, reusable
-          layout schemas. Written because event posters were being redrawn from scratch each time.
-        </p>
-        <div class="tags"><span>Python</span><span>Tkinter</span><span>Pillow</span></div>
-        <span class="view">Open repository ↗</span>
-      </a>
-
       <a class="work reveal" href="https://github.com/NYAKAHUMA-cmd/ARTEX-O" target="_blank" rel="noopener">
         <div class="work-top"><h3>ARTEX-O</h3><span class="yr">2026</span></div>
         <p>
@@ -294,6 +281,12 @@
         <div class="tags"><span>Go</span><span>agents</span></div>
         <span class="view">Open repository ↗</span>
       </a>
+      <p class="also">
+        Also built: <a href="https://github.com/NYAKAHUMA-cmd/poster-studio" target="_blank" rel="noopener">Poster Studio</a>,
+        an offline Python/Tkinter poster generator, and
+        <a href="https://github.com/NYAKAHUMA-cmd/MY-PORTFOLIO" target="_blank" rel="noopener">this site</a>,
+        hand-written with no framework.
+      </p>
     </section>
 
     <section id="experience" aria-labelledby="exp-h">
@@ -353,41 +346,37 @@
     <section id="certifications" aria-labelledby="cert-h">
       <p class="num">05</p>
       <h2 class="h" id="cert-h">Certifications</h2>
-      <ul class="certlist">
-        <li><span class="cname">CSX Cybersecurity Fundamentals (CSXF)</span>
-          <span class="cissuer">Student Ambassador Program with IBM SkillsBuild</span>
-          <a href="https://www.credly.com/badges/71e8d7e4-3837-4627-8d06-d65a4c37fb69" target="_blank" rel="noopener">Verify on Credly ↗</a>
-          <a class="certshot" href="images/certs/csx.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/csx.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
-        <li><span class="cname">Cisco Certified Network Associate — Networking</span>
-          <span class="cissuer">Cisco Networking Academy</span>
-          <a class="certshot" href="images/certs/ccna.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/ccna.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
-        <li><span class="cname">IT Essentials 8</span>
-          <span class="cissuer">UCU — Cisco Networking Academy</span>
-          <a class="certshot" href="images/certs/itess.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/itess.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
-        <li><span class="cname">Cybersecurity Fundamentals</span>
-          <span class="cissuer">ICT Authority, Kenya</span>
-          <span class="cref">ICTA-1786880931-7963-49751</span>
-          <a class="certshot" href="images/certs/icta-fund.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/icta-fund.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
-        <li><span class="cname">Cybersecurity &amp; Emerging Trends Training</span>
-          <span class="cissuer">ICT Authority, Kenya</span>
-          <span class="cref">ICTA-1785732456-7944-49751</span>
-          <a class="certshot" href="images/certs/icta-emerg.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/icta-emerg.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
-        <li><span class="cname">ICDL Certification</span>
-          <span class="cissuer">MTN Uganda</span>
-          <span class="cref">UG10003688</span>
-          <a class="certshot" href="images/certs/icdl.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/icdl.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
-        <li><span class="cname">Getting Started with Cisco Packet Tracer</span>
-          <span class="cissuer">Cisco Networking Academy</span>
-          <a class="certshot" href="images/certs/tracer.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/tracer.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
-        <li><span class="cname">AgentCon Mukono — AI Agents Developer Conference</span>
-          <span class="cissuer">Global AI Community · certificate of attendance</span>
-          <a class="certshot" href="images/certs/agentcon.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/agentcon.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
-        <li><span class="cname">Tech Leadership &amp; Mentorship Workshop</span>
-          <span class="cissuer">CIO-CxO Digital Leadership Forum, NITA Uganda &amp; Ministry of ICT</span>
-          <a class="certshot" href="images/certs/leadership.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/leadership.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
-        <li><span class="cname">Recess Industrial Training — Technician-Level Competence</span>
-          <span class="cissuer">UCU, Department of Computing &amp; Technology</span>
-          <a class="certshot" href="images/certs/recess.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/recess.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
+      <ul class="certgrid">
+        <li><a href="https://www.credly.com/badges/71e8d7e4-3837-4627-8d06-d65a4c37fb69" target="_blank" rel="noopener"><img src="images/certs/csx.jpg" width="240" height="170" loading="lazy" alt="">
+          <span class="cname">CSX Cybersecurity Fundamentals (CSXF)</span></a>
+          <span class="cissuer">IBM SkillsBuild</span> <span class="cverify">verify ↗</span></li>
+        <li><span><img src="images/certs/ccna.jpg" width="240" height="170" loading="lazy" alt="">
+          <span class="cname">CCNA — Networking</span></span>
+          <span class="cissuer">Cisco Networking Academy</span></li>
+        <li><span><img src="images/certs/itess.jpg" width="240" height="170" loading="lazy" alt="">
+          <span class="cname">IT Essentials 8</span></span>
+          <span class="cissuer">UCU — Cisco Networking Academy</span></li>
+        <li><span><img src="images/certs/icta-fund.jpg" width="240" height="170" loading="lazy" alt="">
+          <span class="cname">Cybersecurity Fundamentals</span></span>
+          <span class="cissuer">ICT Authority, Kenya</span></li>
+        <li><span><img src="images/certs/icta-emerg.jpg" width="240" height="170" loading="lazy" alt="">
+          <span class="cname">Cybersecurity &amp; Emerging Trends</span></span>
+          <span class="cissuer">ICT Authority, Kenya</span></li>
+        <li><span><img src="images/certs/icdl.jpg" width="240" height="170" loading="lazy" alt="">
+          <span class="cname">ICDL Certification</span></span>
+          <span class="cissuer">MTN Uganda</span></li>
+        <li><span><img src="images/certs/tracer.jpg" width="240" height="170" loading="lazy" alt="">
+          <span class="cname">Cisco Packet Tracer</span></span>
+          <span class="cissuer">Cisco Networking Academy</span></li>
+        <li><span><img src="images/certs/agentcon.jpg" width="240" height="170" loading="lazy" alt="">
+          <span class="cname">AgentCon Mukono — AI agents</span></span>
+          <span class="cissuer">Global AI Community</span></li>
+        <li><span><img src="images/certs/leadership.jpg" width="240" height="170" loading="lazy" alt="">
+          <span class="cname">Tech Leadership &amp; Mentorship</span></span>
+          <span class="cissuer">CIO-CxO Forum · NITA Uganda</span></li>
+        <li><span><img src="images/certs/recess.jpg" width="240" height="170" loading="lazy" alt="">
+          <span class="cname">Recess Industrial Training</span></span>
+          <span class="cissuer">UCU, Computing &amp; Technology</span></li>
       </ul>
     </section>
 
@@ -423,7 +412,7 @@
       </div>
 
       <p class="fine">
-        Nyakahuma Cyrus Peter · Mukono, Uganda · +256 706 195 154 · 0790 005 011. Hand-written HTML, CSS and about 40 lines of
+        © 2027 Nyakahuma Cyrus Peter · Mukono, Uganda · +256 706 195 154 · 0790 005 011. Hand-written HTML, CSS and about 40 lines of
         JavaScript — no framework, no analytics, no cookies. Set in Inter and Newsreader.
       </p>
     </section>
