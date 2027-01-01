@@ -40,8 +40,10 @@
   aside{position:sticky;top:0;height:100vh;min-width:0;padding:3.5rem 0 2rem;
         display:flex;flex-direction:column;justify-content:space-between}
   @media (max-width:60rem){ aside{position:static;height:auto;padding:2.5rem 0 1rem} }
-  .me{width:3.5rem;height:3.5rem;border-radius:50%;object-fit:cover;object-position:50% 32%;
-      border:2px solid var(--panel);box-shadow:0 0 0 1px var(--rule);display:block;margin-bottom:1.25rem}
+  .me{width:7.5rem;height:7.5rem;border-radius:50%;object-fit:cover;object-position:50% 30%;
+      border:3px solid var(--panel);box-shadow:0 0 0 1px var(--rule),0 6px 18px rgba(0,0,0,.07);
+      display:block;margin-bottom:1.4rem}
+  @media (max-width:60rem){ .me{width:6rem;height:6rem} }
   .eyebrow{font-size:.7rem;letter-spacing:.17em;text-transform:uppercase;color:var(--accent);
            font-weight:700;margin-bottom:.55rem}
   .name{font-size:1.95rem;line-height:1.04;letter-spacing:-.02em;font-weight:500}
@@ -168,7 +170,7 @@
 <div class="shell">
   <aside>
     <div>
-      <img class="me" src="images/portrait-small.jpg" srcset="images/portrait-small.jpg 160w, images/portrait.jpg 320w" sizes="72px" width="320" height="320" alt="Portrait of Nyakahuma Cyrus Peter"/>
+      <img class="me" src="images/portrait.jpg" srcset="images/portrait-small.jpg 175w, images/portrait.jpg 349w" sizes="120px" width="349" height="349" alt="Portrait of Nyakahuma Cyrus Peter"/>
       <div class="id">
         <p class="eyebrow">Backend &amp; web developer</p>
         <h1 class="name">NYAKAHUMA<br/>CYRUS PETER</h1>
