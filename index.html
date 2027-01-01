@@ -115,7 +115,10 @@
 
   .skillgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
   @media (min-width:47rem){ .skillgrid{grid-template-columns:repeat(3,1fr)} }
-  @media (max-width:46rem){ .skillgrid{grid-template-columns:1fr;gap:1.5rem} }
+  @media (max-width:46rem){ .skillgrid{grid-template-columns:1fr;gap:1.5rem}
+    .certlist li{grid-template-columns:1fr 72px}
+    .certshot{grid-column:2!important}
+    .certshot img{width:72px;height:52px} }
   .skillgrid h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
                 font-family:'Inter',sans-serif;font-weight:700}
   .skillgrid ul{list-style:none;margin-top:.65rem;display:flex;flex-wrap:wrap;gap:.35rem}
@@ -128,11 +131,15 @@
   .fact p{color:var(--muted);font-size:.9rem;margin-top:.35rem}
 
   .certlist{list-style:none;display:grid;gap:.1rem;max-width:44rem}
-  .certlist li{display:grid;grid-template-columns:1fr auto;gap:.15rem 1rem;padding:.85rem 0;border-bottom:1px solid var(--rule)}
+  .certlist li{display:grid;grid-template-columns:1fr auto 96px;gap:.15rem 1rem;padding:.85rem 0;border-bottom:1px solid var(--rule)}
   .certlist li:last-child{border-bottom:0}
   .cname{font-size:.98rem;font-weight:500}
   .cissuer{grid-column:1;font-size:.86rem;color:var(--muted)}
   .cref{grid-column:1;font-size:.78rem;color:var(--faint);font-variant-numeric:tabular-nums}
+  .certshot{grid-row:1/span 3!important;grid-column:3!important;align-self:center;display:block;
+             border:1px solid var(--rule);border-radius:6px;overflow:hidden;line-height:0}
+  .certshot img{width:96px;height:68px;object-fit:cover;display:block;transition:opacity .15s}
+  .certshot:hover img{opacity:.85}
   .certlist a{grid-row:1/span 2;grid-column:2;font-size:.8rem;font-weight:600;color:var(--accent);
               text-decoration:none;align-self:start;white-space:nowrap}
   .certlist a:hover{text-decoration:underline}
@@ -349,28 +356,38 @@
       <ul class="certlist">
         <li><span class="cname">CSX Cybersecurity Fundamentals (CSXF)</span>
           <span class="cissuer">Student Ambassador Program with IBM SkillsBuild</span>
-          <a href="https://www.credly.com/badges/71e8d7e4-3837-4627-8d06-d65a4c37fb69" target="_blank" rel="noopener">Verify on Credly ↗</a></li>
+          <a href="https://www.credly.com/badges/71e8d7e4-3837-4627-8d06-d65a4c37fb69" target="_blank" rel="noopener">Verify on Credly ↗</a>
+          <a class="certshot" href="images/certs/csx.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/csx.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
         <li><span class="cname">Cisco Certified Network Associate — Networking</span>
-          <span class="cissuer">Cisco Networking Academy</span></li>
+          <span class="cissuer">Cisco Networking Academy</span>
+          <a class="certshot" href="images/certs/ccna.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/ccna.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
         <li><span class="cname">IT Essentials 8</span>
-          <span class="cissuer">UCU — Cisco Networking Academy</span></li>
+          <span class="cissuer">UCU — Cisco Networking Academy</span>
+          <a class="certshot" href="images/certs/itess.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/itess.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
         <li><span class="cname">Cybersecurity Fundamentals</span>
           <span class="cissuer">ICT Authority, Kenya</span>
-          <span class="cref">ICTA-1786880931-7963-49751</span></li>
+          <span class="cref">ICTA-1786880931-7963-49751</span>
+          <a class="certshot" href="images/certs/icta-fund.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/icta-fund.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
         <li><span class="cname">Cybersecurity &amp; Emerging Trends Training</span>
           <span class="cissuer">ICT Authority, Kenya</span>
-          <span class="cref">ICTA-1785732456-7944-49751</span></li>
+          <span class="cref">ICTA-1785732456-7944-49751</span>
+          <a class="certshot" href="images/certs/icta-emerg.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/icta-emerg.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
         <li><span class="cname">ICDL Certification</span>
           <span class="cissuer">MTN Uganda</span>
-          <span class="cref">UG10003688</span></li>
+          <span class="cref">UG10003688</span>
+          <a class="certshot" href="images/certs/icdl.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/icdl.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
         <li><span class="cname">Getting Started with Cisco Packet Tracer</span>
-          <span class="cissuer">Cisco Networking Academy</span></li>
+          <span class="cissuer">Cisco Networking Academy</span>
+          <a class="certshot" href="images/certs/tracer.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/tracer.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
         <li><span class="cname">AgentCon Mukono — AI Agents Developer Conference</span>
-          <span class="cissuer">Global AI Community · certificate of attendance</span></li>
+          <span class="cissuer">Global AI Community · certificate of attendance</span>
+          <a class="certshot" href="images/certs/agentcon.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/agentcon.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
         <li><span class="cname">Tech Leadership &amp; Mentorship Workshop</span>
-          <span class="cissuer">CIO-CxO Digital Leadership Forum, NITA Uganda &amp; Ministry of ICT</span></li>
+          <span class="cissuer">CIO-CxO Digital Leadership Forum, NITA Uganda &amp; Ministry of ICT</span>
+          <a class="certshot" href="images/certs/leadership.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/leadership.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
         <li><span class="cname">Recess Industrial Training — Technician-Level Competence</span>
-          <span class="cissuer">UCU, Department of Computing &amp; Technology</span></li>
+          <span class="cissuer">UCU, Department of Computing &amp; Technology</span>
+          <a class="certshot" href="images/certs/recess.jpg" target="_blank" rel="noopener" aria-label="View certificate image"><img src="images/certs/recess.jpg" width="96" height="68" loading="lazy" alt=""></a></li>
       </ul>
     </section>
 
