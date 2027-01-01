@@ -41,7 +41,9 @@
         padding:5rem 0 3rem}
   @media (max-width:60rem){ aside{position:static;height:auto;padding:3rem 0 1.5rem} }
   .id{display:flex;align-items:center;gap:.9rem;margin-bottom:1.4rem}
-  .id img{width:4rem;height:4rem;border-radius:50%;object-fit:cover;border:1px solid var(--rule)}
+  .id img{width:5.5rem;height:5.5rem;border-radius:50%;object-fit:cover;object-position:50% 32%;
+          border:2px solid var(--panel);background:var(--panel);flex:none;
+          box-shadow:0 0 0 1px var(--rule),0 2px 10px rgba(0,0,0,.06)}
   .name{font-size:1.6rem;line-height:1.12;letter-spacing:.005em;font-weight:500}
   @media (max-width:60rem){ .name{font-size:1.5rem} }
   .role{color:var(--accent);font-weight:600;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;margin-top:.6rem}
@@ -144,7 +146,11 @@
   <aside>
     <div>
       <div class="id">
-        <img src="images/portrait-small.jpg" width="280" height="280" alt="Portrait of Nyakahuma Cyrus Peter"/>
+        <img src="images/portrait-small.jpg"
+             srcset="images/portrait-small.jpg 160w, images/portrait.jpg 320w"
+             sizes="88px" width="320" height="320"
+             loading="eager" fetchpriority="high" decoding="async"
+             alt="Portrait of Nyakahuma Cyrus Peter"/>
         <div>
           <h1 class="name">NYAKAHUMA<br/>CYRUS PETER</h1>
           <p class="role">Backend &amp; web</p>
