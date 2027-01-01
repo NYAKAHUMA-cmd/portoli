@@ -91,6 +91,20 @@
   .prose p+p{margin-top:.9rem}
   .prose strong{color:var(--ink);font-weight:500}
 
+  /* editorial imagery */
+  .band{margin:1.75rem 0 0;border-radius:var(--r);overflow:hidden;border:1px solid var(--rule);
+        background:var(--panel);position:relative}
+  .band img{width:100%;height:clamp(150px,20vw,240px);object-fit:cover;display:block;
+            filter:saturate(.92) contrast(1.02)}
+  .band::after{content:"";position:absolute;inset:0;pointer-events:none;
+               background:linear-gradient(to bottom,transparent 55%,color-mix(in srgb,var(--bg) 55%,transparent))}
+  .two{display:grid;grid-template-columns:1fr 13rem;gap:2rem;align-items:start}
+  @media (max-width:46rem){ .two{grid-template-columns:1fr;gap:1.25rem} }
+  .sideimg{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:var(--r);
+           border:1px solid var(--rule);filter:saturate(.92) contrast(1.02)}
+  .contactband{margin-top:1.5rem}
+  .contactband img{height:clamp(120px,16vw,190px)}
+
   /* work */
   .work{display:block;text-decoration:none;border-radius:var(--r);padding:1rem 1.15rem;min-height:9rem}
   .work .shot{display:block;aspect-ratio:16/10;overflow:hidden;border-radius:8px;border:1px solid var(--rule);
@@ -216,6 +230,7 @@
     <section id="about" aria-labelledby="about-h">
       <p class="num">01</p>
       <h2 class="h" id="about-h">About</h2>
+      <div class="two">
       <div class="prose">
         <p>
           I am a Computer Science student at Uganda Christian University and currently a Tools and
@@ -228,7 +243,14 @@
           happens when a write fails, and whether a stranger can pick this up in six months.</strong>
         </p>
       </div>
+      <img class="sideimg" src="images/mood/about.jpg" width="736" height="920" loading="lazy" decoding="async" alt="">
+      </div>
     </section>
+
+    <figure class="band reveal">
+      <img src="images/mood/band.jpg" width="1400" height="420" loading="lazy" decoding="async"
+           alt="">
+    </figure>
 
     <section id="work" aria-labelledby="work-h">
       <p class="num">02</p>
@@ -286,6 +308,7 @@
       </a>
 
       <a class="work reveal" href="https://github.com/NYAKAHUMA-cmd/ARTEX-O" target="_blank" rel="noopener">
+        <span class="shot"><img src="images/work/artexo.jpg" width="640" height="400" loading="lazy" alt=""></span>
         <div class="work-top"><h3>ARTEX-O</h3><span class="yr">2026</span></div>
         <p>
           Autonomous penetration-testing system in Go. Working against its scheduling and evidence
@@ -443,6 +466,9 @@
       <div class="prose">
         <p>Backend or full-stack, remote or around Kampala and Mukono. Email is fastest.</p>
       </div>
+      <figure class="band contactband">
+        <img src="images/mood/contact.jpg" width="1200" height="380" loading="lazy" decoding="async" alt="">
+      </figure>
       <p style="margin-top:1.25rem">
         <a class="mail" href="mailto:nyakahumacyrusp@gmail.com">nyakahumacyrusp@gmail.com</a>
       </p>
