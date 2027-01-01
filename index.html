@@ -3,9 +3,9 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Nyakahuma Cyrus Peter — Backend &amp; Web Developer</title>
+<title>NYAKAHUMA CYRUS PETER — Backend &amp; Web Developer</title>
 <meta name="description" content="Computer Science student at Uganda Christian University, Mukono. Builds web applications in TypeScript, Next.js and Node. Backend intern at Afriplex Cloud, DevOps intern at MTN Uganda."/>
-<meta property="og:title" content="Nyakahuma Cyrus Peter — Backend &amp; Web Developer"/>
+<meta property="og:title" content="NYAKAHUMA CYRUS PETER — Backend &amp; Web Developer"/>
 <meta property="og:description" content="TypeScript, Next.js, Node. Computer Science student in Mukono, Uganda. Open to internships."/>
 <meta property="og:type" content="profile"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
@@ -32,18 +32,18 @@
   .skip:focus{left:1rem;top:1rem}
   :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
 
-  .shell{max-width:76rem;margin:0 auto;padding:0 1.5rem;
+  .shell{max-width:76rem;margin:0 auto;padding:0 1.5rem;min-width:0;
          display:grid;grid-template-columns:var(--rail) 1fr;gap:4rem}
   @media (max-width:60rem){ .shell{grid-template-columns:1fr;gap:0;padding:0 1.25rem} }
 
   /* rail */
-  aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;
+  aside{position:sticky;top:0;height:100vh;min-width:0;display:flex;flex-direction:column;justify-content:space-between;
         padding:5rem 0 3rem}
   @media (max-width:60rem){ aside{position:static;height:auto;padding:3rem 0 1.5rem} }
   .id{display:flex;align-items:center;gap:.9rem;margin-bottom:1.4rem}
   .id img{width:4rem;height:4rem;border-radius:50%;object-fit:cover;border:1px solid var(--rule)}
-  .name{font-size:2.1rem;letter-spacing:-.03em}
-  @media (max-width:60rem){ .name{font-size:1.9rem} }
+  .name{font-size:1.6rem;line-height:1.12;letter-spacing:.005em;font-weight:500}
+  @media (max-width:60rem){ .name{font-size:1.5rem} }
   .role{color:var(--accent);font-weight:600;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;margin-top:.6rem}
   .pitch{color:var(--muted);margin-top:1rem;max-width:20rem;font-size:.97rem}
   .pitch strong{color:var(--ink);font-weight:500}
@@ -51,10 +51,10 @@
          border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.76rem;font-weight:600}
   .avail i{width:6px;height:6px;border-radius:50%;background:currentColor;display:block}
 
-  nav{margin-top:2.4rem}
+  nav{margin-top:2.4rem;min-width:0}
   @media (max-width:60rem){ nav{margin-top:1.6rem} }
   nav ol{list-style:none;display:flex;flex-direction:column;gap:.15rem}
-  @media (max-width:60rem){ nav ol{flex-direction:row;gap:1rem;overflow-x:auto;padding-bottom:.35rem} }
+  @media (max-width:60rem){ nav ol{flex-direction:row;gap:1rem;overflow-x:auto;padding-bottom:.35rem;min-width:0} }
   nav a{display:flex;align-items:center;gap:.7rem;padding:.35rem 0;text-decoration:none;
         font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
   nav a span{font-variant-numeric:tabular-nums;font-size:.72rem}
@@ -73,8 +73,10 @@
   .cv:hover{border-color:var(--ink)}
 
   /* main */
-  main{padding:5rem 0 6rem}
-  @media (max-width:60rem){ main{padding:1rem 0 3rem} }
+  main{padding:5rem 0 6rem;min-width:0}
+  @media (max-width:60rem){ main{padding:1rem 0 3rem}
+    .work{margin-left:-.4rem;margin-right:-.4rem;padding:1rem .4rem}
+    .job{margin-left:-.4rem;margin-right:-.4rem;padding:1.2rem .4rem} }
   section{padding:3rem 0;border-top:1px solid var(--rule)}
   section:first-of-type{border-top:0;padding-top:0}
   @media (max-width:60rem){ section:first-of-type{padding-top:1.5rem} }
@@ -144,7 +146,7 @@
       <div class="id">
         <img src="images/portrait-small.jpg" width="280" height="280" alt="Portrait of Nyakahuma Cyrus Peter"/>
         <div>
-          <h1 class="name">Cyrus Peter</h1>
+          <h1 class="name">NYAKAHUMA<br/>CYRUS PETER</h1>
           <p class="role">Backend &amp; web</p>
         </div>
       </div>
