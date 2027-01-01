@@ -3,431 +3,386 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>Nyakahuma Cyrus Peter — Backend &amp; Web Developer, Mukono</title>
-<meta name="description" content="Computer Science student at Uganda Christian University building web applications in TypeScript, Next.js and Node. Backend intern at Afriplex Cloud, DevOps intern at MTN Uganda."/>
+<title>Nyakahuma Cyrus Peter — Backend &amp; Web Developer</title>
+<meta name="description" content="Computer Science student at Uganda Christian University, Mukono. Builds web applications in TypeScript, Next.js and Node. Backend intern at Afriplex Cloud, DevOps intern at MTN Uganda."/>
 <meta property="og:title" content="Nyakahuma Cyrus Peter — Backend &amp; Web Developer"/>
-<meta property="og:description" content="TypeScript, Next.js, Node. Computer Science student in Mukono, Uganda."/>
+<meta property="og:description" content="TypeScript, Next.js, Node. Computer Science student in Mukono, Uganda. Open to internships."/>
 <meta property="og:type" content="profile"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Newsreader:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet"/>
 <style>
   :root{
-    --bg:#fbfaf8; --panel:#ffffff; --ink:#14130f; --muted:#6b675f;
-    --rule:#e2ded6; --accent:#0f6b5c; --accent-soft:#e7f1ee;
-    --max:68rem; --radius:14px;
+    --bg:#faf9f6; --panel:#fff; --ink:#111110; --muted:#5c5952; --faint:#8d8a82;
+    --rule:#e3dfd7; --accent:#0e6a5b; --accent-soft:#e6f0ed;
+    --rail:21rem; --r:12px;
   }
-  @media (prefers-color-scheme: dark){
-    :root{ --bg:#0e0e0d; --panel:#161614; --ink:#f2efe9; --muted:#a09b91;
-           --rule:#2a2926; --accent:#5fb8a6; --accent-soft:#16241f; }
+  @media (prefers-color-scheme:dark){
+    :root{ --bg:#0d0d0c; --panel:#151513; --ink:#f4f1ea; --muted:#a5a097; --faint:#7c786f;
+           --rule:#28271f; --accent:#5fbcab; --accent-soft:#152420; }
   }
   *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;scroll-padding-top:5rem}
-  @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} .reveal{opacity:1 !important;transform:none !important} }
-  body{
-    background:var(--bg); color:var(--ink);
-    font-family:'Inter',system-ui,-apple-system,sans-serif;
-    font-size:16px; line-height:1.65; font-weight:400;
-    -webkit-font-smoothing:antialiased;
-  }
+  html{scroll-behavior:smooth;scroll-padding-top:2rem}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1!important;transform:none!important}}
+  body{background:var(--bg);color:var(--ink);font-family:'Inter',system-ui,sans-serif;
+       font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
   a{color:inherit}
-  h1,h2,h3{font-family:'Newsreader',Georgia,serif; font-weight:400; line-height:1.15; letter-spacing:-.01em}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 1.5rem}
-  .skip{position:absolute;left:-999px;top:0;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:100}
+  h1,h2,h3{font-family:'Newsreader',Georgia,serif;font-weight:400;line-height:1.2;letter-spacing:-.015em}
+  .skip{position:absolute;left:-999px;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:99}
   .skip:focus{left:1rem;top:1rem}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:3px}
 
-  /* header */
-  header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 88%,transparent);
-    backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
-  .bar{display:flex;align-items:center;justify-content:space-between;height:4rem;gap:1rem}
-  .who{font-weight:600;font-size:.95rem;letter-spacing:-.01em;text-decoration:none}
-  .who span{color:var(--muted);font-weight:400}
-  nav ul{display:flex;gap:1.5rem;list-style:none}
-  nav a{font-size:.9rem;color:var(--muted);text-decoration:none;padding:.25rem 0}
-  nav a:hover{color:var(--ink);box-shadow:inset 0 -1px 0 var(--accent)}
-  @media (max-width:46rem){ nav{display:none} }
+  .shell{max-width:76rem;margin:0 auto;padding:0 1.5rem;
+         display:grid;grid-template-columns:var(--rail) 1fr;gap:4rem}
+  @media (max-width:60rem){ .shell{grid-template-columns:1fr;gap:0;padding:0 1.25rem} }
 
-  /* hero */
-  .hero{padding:4.5rem 0 3.5rem;border-bottom:1px solid var(--rule)}
-  .hero-grid{display:grid;grid-template-columns:1fr 16rem;gap:3rem;align-items:start}
-  @media (max-width:52rem){ .hero-grid{grid-template-columns:1fr;gap:2rem} }
-  .portrait{width:16rem;height:16rem;border-radius:var(--radius);object-fit:cover;
-    border:1px solid var(--rule);background:var(--panel);filter:saturate(1.02)}
-  @media (max-width:52rem){ .portrait{width:11rem;height:11rem;order:-1} }
-  .avail{display:inline-flex;align-items:center;gap:.45rem;font-size:.78rem;font-weight:500;
-    color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:.3rem .7rem;margin-bottom:1.25rem}
-  .avail i{width:6px;height:6px;border-radius:50%;background:var(--accent);display:block}
-  .eyebrow{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);font-weight:600}
-  .hero h1{font-size:clamp(2.4rem,6vw,3.9rem);margin:1rem 0 1.25rem}
-  .hero p.lead{font-size:clamp(1.02rem,2vw,1.18rem);color:var(--muted);max-width:40rem}
-  .hero p.lead strong{color:var(--ink);font-weight:500}
-  .meta{display:flex;flex-wrap:wrap;gap:.4rem .75rem;margin-top:1.75rem;font-size:.88rem;color:var(--muted)}
-  .meta span::before{content:"·";margin-right:.75rem;color:var(--rule)}
-  .meta span:first-child::before{content:"";margin:0}
-  .cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:2rem}
-  .btn{display:inline-block;padding:.7rem 1.15rem;border-radius:999px;font-size:.9rem;font-weight:500;
-    text-decoration:none;border:1px solid var(--ink);background:var(--ink);color:var(--bg);transition:opacity .15s}
-  .btn:hover{opacity:.85}
-  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
-  .btn.ghost:hover{border-color:var(--ink);opacity:1}
+  /* rail */
+  aside{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;justify-content:space-between;
+        padding:5rem 0 3rem}
+  @media (max-width:60rem){ aside{position:static;height:auto;padding:3rem 0 1.5rem} }
+  .id{display:flex;align-items:center;gap:.9rem;margin-bottom:1.4rem}
+  .id img{width:4rem;height:4rem;border-radius:50%;object-fit:cover;border:1px solid var(--rule)}
+  .name{font-size:2.1rem;letter-spacing:-.03em}
+  @media (max-width:60rem){ .name{font-size:1.9rem} }
+  .role{color:var(--accent);font-weight:600;font-size:.9rem;letter-spacing:.04em;text-transform:uppercase;margin-top:.6rem}
+  .pitch{color:var(--muted);margin-top:1rem;max-width:20rem;font-size:.97rem}
+  .pitch strong{color:var(--ink);font-weight:500}
+  .avail{display:inline-flex;align-items:center;gap:.4rem;margin-top:1.1rem;padding:.28rem .65rem;
+         border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.76rem;font-weight:600}
+  .avail i{width:6px;height:6px;border-radius:50%;background:currentColor;display:block}
 
-  section{padding:3.5rem 0;border-bottom:1px solid var(--rule)}
-  .label{font-size:.76rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:1.5rem}
-  .cols{display:grid;gap:2.5rem;grid-template-columns:14rem 1fr}
-  @media (max-width:46rem){ .cols{grid-template-columns:1fr;gap:1.25rem} }
+  nav{margin-top:2.4rem}
+  @media (max-width:60rem){ nav{margin-top:1.6rem} }
+  nav ol{list-style:none;display:flex;flex-direction:column;gap:.15rem}
+  @media (max-width:60rem){ nav ol{flex-direction:row;gap:1rem;overflow-x:auto;padding-bottom:.35rem} }
+  nav a{display:flex;align-items:center;gap:.7rem;padding:.35rem 0;text-decoration:none;
+        font-size:.8rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  nav a span{font-variant-numeric:tabular-nums;font-size:.72rem}
+  nav a:hover,nav a.active{color:var(--ink)}
+  nav a.active span,nav a:hover span{color:var(--accent)}
+  nav a::before{content:"";height:1px;width:1.6rem;background:var(--rule);transition:width .18s,background .18s}
+  nav a:hover::before,nav a.active::before{width:3rem;background:var(--ink)}
+  @media (max-width:60rem){ nav a::before{display:none} }
+
+  .social{display:flex;align-items:center;gap:1.1rem;margin-top:2rem;font-size:.85rem;font-weight:500}
+  @media (max-width:60rem){ .social{margin-top:1.5rem} }
+  .social a{text-decoration:none;color:var(--faint)}
+  .social a:hover{color:var(--accent)}
+  .cv{display:inline-block;margin-top:1.4rem;padding:.55rem 1rem;border:1px solid var(--rule);
+      border-radius:999px;font-size:.82rem;font-weight:600;text-decoration:none;width:fit-content}
+  .cv:hover{border-color:var(--ink)}
+
+  /* main */
+  main{padding:5rem 0 6rem}
+  @media (max-width:60rem){ main{padding:1rem 0 3rem} }
+  section{padding:3rem 0;border-top:1px solid var(--rule)}
+  section:first-of-type{border-top:0;padding-top:0}
+  @media (max-width:60rem){ section:first-of-type{padding-top:1.5rem} }
+  .num{font-size:.74rem;font-weight:700;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+  .h{font-size:1.7rem;margin:.4rem 0 1.5rem}
+  .prose{max-width:40rem;color:var(--muted)}
   .prose p+p{margin-top:1rem}
-  .prose{max-width:44rem;color:var(--muted)}
   .prose strong{color:var(--ink);font-weight:500}
 
-  /* work */
-  .card{background:var(--panel);border:1px solid var(--rule);border-radius:var(--radius);padding:1.75rem;margin-bottom:1.25rem}
-  .card:last-child{margin-bottom:0}
-  .card-top{display:flex;flex-wrap:wrap;gap:.5rem 1rem;align-items:baseline;justify-content:space-between}
-  .card h3{font-size:1.35rem}
-  .card .when{font-size:.82rem;color:var(--muted);white-space:nowrap}
-  .card .role{font-size:.82rem;color:var(--accent);font-weight:600;letter-spacing:.04em;text-transform:uppercase;margin-top:.35rem}
-  .card p{margin-top:.9rem;color:var(--muted);font-size:.96rem;max-width:46rem}
-  .card p em{color:var(--ink);font-style:normal;font-weight:500}
-  .tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem}
-  .tags span{font-size:.75rem;padding:.24rem .6rem;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:500}
-  .links{display:flex;gap:1rem;margin-top:1.15rem;font-size:.9rem;font-weight:500}
-  .links a{text-decoration:none;border-bottom:1px solid var(--rule);padding-bottom:1px}
-  .links a:hover{border-color:var(--accent);color:var(--accent)}
+  .work{display:block;text-decoration:none;border:1px solid transparent;border-radius:var(--r);
+        padding:1.1rem 1.25rem;margin:0 -1.25rem 1rem;transition:background .15s,border-color .15s}
+  .work:hover{background:var(--panel);border-color:var(--rule)}
+  .work:last-child{margin-bottom:0}
+  .work-top{display:flex;gap:1rem;align-items:baseline;justify-content:space-between}
+  .work h3{font-size:1.18rem;font-family:'Inter',sans-serif;font-weight:600;letter-spacing:-.01em}
+  .work .yr{font-size:.78rem;color:var(--faint);white-space:nowrap;font-variant-numeric:tabular-nums}
+  .work p{color:var(--muted);font-size:.94rem;margin-top:.5rem}
+  .work p em{font-style:normal;color:var(--ink);font-weight:500}
+  .tags{display:flex;flex-wrap:wrap;gap:.35rem;margin-top:.85rem}
+  .tags span{font-size:.72rem;padding:.2rem .55rem;border-radius:999px;background:var(--accent-soft);
+             color:var(--accent);font-weight:600}
+  .view{margin-top:.6rem;font-size:.86rem;font-weight:600;color:var(--accent);display:inline-block}
+  .work:hover .view{text-decoration:underline}
 
-  /* timeline */
-  .job{display:grid;grid-template-columns:1fr auto;gap:.25rem 1rem;padding:1.1rem 0;border-top:1px solid var(--rule)}
-  .job:first-of-type{border-top:0}
+  .job{display:grid;grid-template-columns:9rem 1fr;gap:1.5rem;padding:1.4rem 1.25rem;margin:0 -1.25rem;
+       border-radius:var(--r)}
+  .job:hover{background:var(--panel)}
+  @media (max-width:46rem){ .job{grid-template-columns:1fr;gap:.3rem} }
+  .job .yr{font-size:.78rem;font-weight:600;color:var(--faint);letter-spacing:.06em;
+           text-transform:uppercase;padding-top:.2rem;font-variant-numeric:tabular-nums}
   .job h3{font-size:1.05rem;font-family:'Inter',sans-serif;font-weight:600}
-  .job .org{color:var(--accent);font-size:.88rem;font-weight:500}
-  .job .when{font-size:.82rem;color:var(--muted);text-align:right;white-space:nowrap}
-  .job p{grid-column:1/-1;color:var(--muted);font-size:.94rem;margin-top:.4rem}
-  .job ul{grid-column:1/-1;margin:.5rem 0 0 1.1rem;color:var(--muted);font-size:.94rem}
-  .job li{margin-top:.3rem}
+  .job .org{color:var(--accent);font-size:.9rem;font-weight:500;margin-top:.15rem}
+  .job p{color:var(--muted);font-size:.94rem;margin-top:.5rem}
 
-  /* skills */
-  .skillgrid{display:grid;gap:2rem;grid-template-columns:repeat(3,1fr)}
-  @media (max-width:46rem){ .skillgrid{grid-template-columns:1fr} }
-  .skillgrid h3{font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-family:'Inter',sans-serif;font-weight:600}
-  .skillgrid ul{list-style:none;margin-top:.7rem;display:flex;flex-wrap:wrap;gap:.4rem}
-  .skillgrid li{font-size:.85rem;padding:.3rem .65rem;border:1px solid var(--rule);border-radius:999px}
+  .skillgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem}
+  @media (max-width:46rem){ .skillgrid{grid-template-columns:1fr;gap:1.5rem} }
+  .skillgrid h3{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);
+                font-family:'Inter',sans-serif;font-weight:700}
+  .skillgrid ul{list-style:none;margin-top:.65rem;display:flex;flex-wrap:wrap;gap:.35rem}
+  .skillgrid li{font-size:.84rem;padding:.28rem .6rem;border:1px solid var(--rule);border-radius:999px;color:var(--muted)}
 
-  .facts{display:grid;gap:1.25rem;grid-template-columns:repeat(2,1fr)}
+  .facts{display:grid;gap:1rem;grid-template-columns:repeat(2,1fr)}
   @media (max-width:46rem){ .facts{grid-template-columns:1fr} }
-  .fact{border:1px solid var(--rule);border-radius:var(--radius);padding:1.25rem;background:var(--panel)}
-  .fact h3{font-size:1rem;font-family:'Inter',sans-serif;font-weight:600}
-  .fact p{color:var(--muted);font-size:.92rem;margin-top:.4rem}
+  .fact{border:1px solid var(--rule);border-radius:var(--r);padding:1.15rem}
+  .fact h3{font-size:.97rem;font-family:'Inter',sans-serif;font-weight:600}
+  .fact p{color:var(--muted);font-size:.9rem;margin-top:.35rem}
 
-  footer{padding:3rem 0 4rem}
-  .foot{display:flex;flex-wrap:wrap;gap:1.5rem;justify-content:space-between;align-items:flex-start}
-  .foot a{text-decoration:none;color:var(--muted)}
-  .foot a:hover{color:var(--accent)}
-  .foot nav{display:flex;gap:1.25rem}
-  .fine{margin-top:2rem;font-size:.8rem;color:var(--muted);border-top:1px solid var(--rule);padding-top:1.25rem}
+  .contact a.mail{font-size:clamp(1.2rem,3vw,1.7rem);font-family:'Newsreader',Georgia,serif;
+                  text-decoration:none;border-bottom:1px solid var(--rule)}
+  .contact a.mail:hover{border-color:var(--accent);color:var(--accent)}
+  .contact .row{display:flex;flex-wrap:wrap;gap:1.5rem;margin-top:1.6rem;font-size:.9rem;font-weight:500}
+  .contact .row a{color:var(--muted);text-decoration:none}
+  .contact .row a:hover{color:var(--accent)}
 
-  .reveal{opacity:0;transform:translateY(8px);transition:opacity .5s ease,transform .5s ease}
+  .fine{margin-top:3rem;padding-top:1.5rem;border-top:1px solid var(--rule);font-size:.78rem;color:var(--faint);
+        max-width:40rem}
+  .reveal{opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
   .reveal.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header>
-  <div class="wrap bar">
-    <a class="who" href="#top">Nyakahuma Cyrus Peter <span>— Mukono, Uganda</span></a>
-    <nav aria-label="Sections">
-      <ul>
-        <li><a href="#work">Work</a></li>
-        <li><a href="#experience">Experience</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#contact">Contact</a></li>
-      </ul>
-    </nav>
-  </div>
-</header>
-
-<main id="main">
-  <div class="wrap hero" id="top">
-    <div class="hero-grid">
-      <div>
-        <p class="avail"><i></i>Open to internships</p>
-        <p class="eyebrow">Backend &amp; web developer</p>
-        <h1>Computer Science student,<br/>building for a market the tutorials skip.</h1>
-        <p class="lead">
-          Final-year Computer Science at Uganda Christian University. I build web applications in
-          <strong>TypeScript, Next.js and Node</strong> — the most recent being a hostel-listing
-          platform for students around the UCU gate, with signed sessions, 44 tests and CI on every change.
-        </p>
-        <div class="meta">
-          <span>Mukono, Uganda</span>
-          <span>Remote or on-site</span>
-          <span>Available from January</span>
-        </div>
-        <div class="cta">
-          <a class="btn" href="#work">See the work</a>
-          <a class="btn ghost" href="mailto:nyakahumacyrusp@gmail.com">Email me</a>
+<div class="shell">
+  <aside>
+    <div>
+      <div class="id">
+        <img src="images/portrait-small.jpg" width="280" height="280" alt="Portrait of Nyakahuma Cyrus Peter"/>
+        <div>
+          <h1 class="name">Cyrus Peter</h1>
+          <p class="role">Backend &amp; web</p>
         </div>
       </div>
-      <img class="portrait" src="images/portrait.jpg" width="560" height="560"
-           alt="Portrait of Nyakahuma Cyrus Peter"/>
-    </div>
-  </div>
+      <p class="pitch">Computer Science student in Mukono. Builds web applications in
+        <strong>TypeScript, Next.js and Node</strong>, with a bias toward authorisation,
+        failure handling and code someone can inherit.</p>
+      <p class="avail"><i></i>Open to internships</p>
 
-  <section aria-labelledby="about-h">
-    <div class="wrap cols">
-      <h2 class="label" id="about-h">About</h2>
+      <nav aria-label="Sections">
+        <ol>
+          <li><a href="#about" class="active"><span>01</span>About</a></li>
+          <li><a href="#work"><span>02</span>Work</a></li>
+          <li><a href="#experience"><span>03</span>Experience</a></li>
+          <li><a href="#skills"><span>04</span>Skills</a></li>
+          <li><a href="#education"><span>05</span>Education</a></li>
+          <li><a href="#contact"><span>06</span>Contact</a></li>
+        </ol>
+      </nav>
+    </div>
+
+    <div>
+      <div class="social">
+        <a href="https://github.com/NYAKAHUMA-cmd" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/nyakahuma-cyrus-peter-a437682a7/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="mailto:nyakahumacyrusp@gmail.com">Email</a>
+      </div>
+      <a class="cv" href="files/cv.pdf" download>Download CV (PDF)</a>
+    </div>
+  </aside>
+
+  <main id="main">
+    <section id="about" aria-labelledby="about-h">
+      <p class="num">01</p>
+      <h2 class="h" id="about-h">About</h2>
       <div class="prose">
         <p>
-          I am studying Computer Science at Uganda Christian University and working as a DevOps and
+          I am a Computer Science student at Uganda Christian University and currently a DevOps and
           Platform Engineering intern at MTN Uganda. Before that I spent a term as a backend developer
-          on a team e-learning platform, and I have run operations for a student company building a
-          gigs marketplace for East Africa.
+          on a team e-learning platform, and I run operations for a student company building a gigs
+          marketplace for East Africa.
         </p>
         <p>
-          My interest is in the unglamorous half of software: <strong>who is allowed to do what, what
-          happens when the write fails, and how a stranger picks this up in six months.</strong> The
-          hostel platform is the clearest expression of that — role-scoped sessions, an explicit
+          The work I care about is the unglamorous half: <strong>who is allowed to do what, what
+          happens when a write fails, and whether a stranger can pick this up in six months.</strong>
+          My hostels project is the clearest version of that — role-scoped sessions, an explicit
           listing lifecycle, and a decisions log that records what each choice cost.
         </p>
         <p>
           I would rather ship something small that holds than something wide that demos once.
         </p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="work" aria-labelledby="work-h">
-    <div class="wrap">
-      <h2 class="label" id="work-h">Selected work</h2>
+    <section id="work" aria-labelledby="work-h">
+      <p class="num">02</p>
+      <h2 class="h" id="work-h">Selected work</h2>
 
-      <article class="card reveal">
-        <div class="card-top">
-          <h3>Mukono Hostel Grid</h3>
-          <span class="when">2026</span>
-        </div>
-        <p class="role">Design, backend, frontend</p>
+      <a class="work reveal" href="https://mg-pied.vercel.app" target="_blank" rel="noopener">
+        <div class="work-top"><h3>Mukono Hostel Grid</h3><span class="yr">2026</span></div>
         <p>
-          Finding a room near campus is done on foot or through brokers who take a cut. This is a
-          listings platform with filtered search, interest requests and a report flow — plus a
-          role-scoped admin portal so an owner manages their own listing and a super admin manages all.
+          Listings platform for student hostels around the UCU gate. Filtered search, interest
+          requests, a report flow, and a role-scoped admin portal so an owner manages only their own
+          listing. <em>Hard part:</em> the first version trusted a <code>localStorage</code> flag and
+          the API accepted anonymous writes; sessions became signed httpOnly cookies verified per
+          handler, with the rules extracted into pure, tested functions. Storing documents exposed a
+          five-second stale read after overwrite, fixed with timestamped pathnames.
         </p>
-        <p>
-          <em>What made it hard:</em> the first version trusted a <code>localStorage</code> flag, so the
-          API accepted anonymous writes. Sessions moved to HMAC-signed <code>httpOnly</code> cookies
-          verified in each handler, with the rules extracted into pure functions so every branch is
-          tested. Storing documents on Blob exposed a five-second stale read after an overwrite; writes
-          now go to timestamped pathnames and reads resolve the newest.
-        </p>
-        <div class="tags">
-          <span>Next.js</span><span>TypeScript</span><span>Supabase</span><span>Vercel Blob</span><span>Vitest</span><span>GitHub Actions</span>
-        </div>
-        <div class="links">
-          <a href="https://mg-pied.vercel.app" target="_blank" rel="noopener">Live site ↗</a>
-          <a href="https://github.com/NYAKAHUMA-cmd/MUKONO-HOSTEL-GRID" target="_blank" rel="noopener">Source ↗</a>
-        </div>
-      </article>
+        <div class="tags"><span>Next.js</span><span>TypeScript</span><span>Supabase</span><span>Vercel Blob</span><span>Vitest</span></div>
+        <span class="view">Open live site ↗</span>
+      </a>
 
-      <article class="card reveal">
-        <div class="card-top">
-          <h3>SkillBridge Uganda</h3>
-          <span class="when">2026</span>
-        </div>
-        <p class="role">Backend, industrial training</p>
+      <a class="work reveal" href="https://github.com/NYAKAHUMA-cmd/MUKONO-HOSTEL-GRID" target="_blank" rel="noopener">
+        <div class="work-top"><h3>Hostel Grid — source</h3><span class="yr">2026</span></div>
         <p>
-          A team e-learning platform with student, lecturer and employer portals, built with a
-          Node/Express API over MySQL and JWT auth across three roles.
+          The repository behind the above: 56 tests, CI on every pull request, twelve written
+          architecture decisions and a limitations list that names what is still missing.
         </p>
-        <p>
-          <em>My part:</em> the API test harness and a pass over configuration, schema and seed data —
-          the unexciting work that makes a team codebase reproducible for the next person.
-        </p>
-        <div class="tags">
-          <span>Node.js</span><span>Express</span><span>MySQL</span><span>JWT</span><span>bcrypt</span>
-        </div>
-        <div class="links">
-          <a href="https://github.com/NYAKAHUMA-cmd/skill-bridge-uganda" target="_blank" rel="noopener">Source ↗</a>
-        </div>
-      </article>
+        <div class="tags"><span>TypeScript</span><span>GitHub Actions</span></div>
+        <span class="view">Open repository ↗</span>
+      </a>
 
-      <article class="card reveal">
-        <div class="card-top">
-          <h3>BlueOcean Care</h3>
-          <span class="when">2026</span>
-        </div>
-        <p class="role">Frontend, API</p>
+      <a class="work reveal" href="https://github.com/NYAKAHUMA-cmd/skill-bridge-uganda" target="_blank" rel="noopener">
+        <div class="work-top"><h3>SkillBridge Uganda</h3><span class="yr">2026</span></div>
         <p>
-          A site for an in-home care service in Kampala, aimed at families arranging support for an
-          elderly relative.
+          Team e-learning platform with student, lecturer and employer portals, Node/Express over
+          MySQL with JWT auth across three roles. <em>My part:</em> the API test harness and a pass
+          over configuration, schema and seed data — the unexciting work that makes a codebase
+          reproducible for the next person.
         </p>
-        <p>
-          <em>What made it hard:</em> the constraint was trust, not code. The enquiry form had to be
-          short, the phone number permanent on screen, and the pages light enough for a cheap phone on a
-          weak connection.
-        </p>
-        <div class="tags">
-          <span>React</span><span>Express</span><span>JavaScript</span>
-        </div>
-        <div class="links">
-          <a href="https://github.com/NYAKAHUMA-cmd/BLUEOCEAN" target="_blank" rel="noopener">Source ↗</a>
-        </div>
-      </article>
+        <div class="tags"><span>Node.js</span><span>Express</span><span>MySQL</span><span>JWT</span></div>
+        <span class="view">Open repository ↗</span>
+      </a>
 
-      <article class="card reveal">
-        <div class="card-top">
-          <h3>Poster Studio</h3>
-          <span class="when">2026</span>
-        </div>
-        <p class="role">Desktop tool</p>
+      <a class="work reveal" href="https://github.com/NYAKAHUMA-cmd/BLUEOCEAN" target="_blank" rel="noopener">
+        <div class="work-top"><h3>BlueOcean Care</h3><span class="yr">2026</span></div>
         <p>
-          An offline poster generator: layered composition with Pillow, a Tkinter editor, reusable
-          layout schemas. Built because event posters were being redrawn from scratch each time.
+          Site for an in-home care service in Kampala, for families arranging support for an elderly
+          relative. <em>Hard part:</em> the constraint was trust, not code — short forms, a permanent
+          phone number, pages light enough for a cheap phone.
         </p>
-        <div class="tags">
-          <span>Python</span><span>Tkinter</span><span>Pillow</span>
-        </div>
-        <div class="links">
-          <a href="https://github.com/NYAKAHUMA-cmd/poster-studio" target="_blank" rel="noopener">Source ↗</a>
-        </div>
-      </article>
+        <div class="tags"><span>React</span><span>Express</span></div>
+        <span class="view">Open repository ↗</span>
+      </a>
 
-      <article class="card reveal">
-        <div class="card-top">
-          <h3>ARTEX-O</h3>
-          <span class="when">2026</span>
-        </div>
-        <p class="role">Contributor, fork</p>
+      <a class="work reveal" href="https://github.com/NYAKAHUMA-cmd/poster-studio" target="_blank" rel="noopener">
+        <div class="work-top"><h3>Poster Studio</h3><span class="yr">2026</span></div>
         <p>
-          An autonomous penetration-testing system in Go. I work against its scheduling and evidence
-          handling, and read it as a way into a codebase far larger than anything I have written.
+          Offline poster generator: layered composition with Pillow, a Tkinter editor, reusable
+          layout schemas. Written because event posters were being redrawn from scratch each time.
         </p>
-        <div class="tags">
-          <span>Go</span><span>TypeScript</span><span>agents</span>
-        </div>
-        <div class="links">
-          <a href="https://github.com/NYAKAHUMA-cmd/ARTEX-O" target="_blank" rel="noopener">Source ↗</a>
-        </div>
-      </article>
-    </div>
-  </section>
+        <div class="tags"><span>Python</span><span>Tkinter</span><span>Pillow</span></div>
+        <span class="view">Open repository ↗</span>
+      </a>
 
-  <section id="experience" aria-labelledby="exp-h">
-    <div class="wrap">
-      <h2 class="label" id="exp-h">Experience</h2>
+      <a class="work reveal" href="https://github.com/NYAKAHUMA-cmd/ARTEX-O" target="_blank" rel="noopener">
+        <div class="work-top"><h3>ARTEX-O</h3><span class="yr">2026</span></div>
+        <p>
+          Autonomous penetration-testing system in Go. Working against its scheduling and evidence
+          handling, and reading it as a way into a codebase far larger than anything I have written.
+        </p>
+        <div class="tags"><span>Go</span><span>agents</span></div>
+        <span class="view">Open repository ↗</span>
+      </a>
+    </section>
+
+    <section id="experience" aria-labelledby="exp-h">
+      <p class="num">03</p>
+      <h2 class="h" id="exp-h">Experience</h2>
 
       <div class="job">
-        <h3>DevOps &amp; Platform Engineering Intern</h3>
-        <span class="when">Oct 2026 — Jan 2027</span>
-        <p class="org">MTN Uganda</p>
-        <ul>
-          <li>Platform operations alongside the infrastructure team.</li>
-        </ul>
+        <span class="yr">2026 — 2027</span>
+        <div>
+          <h3>DevOps &amp; Platform Engineering Intern</h3>
+          <p class="org">MTN Uganda</p>
+          <p>Platform operations alongside the infrastructure team.</p>
+        </div>
       </div>
 
       <div class="job">
-        <h3>Backend Developer, Industrial Training</h3>
-        <span class="when">May — Jul 2026</span>
-        <p class="org">Afriplex Cloud / SkillBridge Uganda</p>
-        <ul>
-          <li>Team backend under agile delivery; API test harness, schema and seed normalisation.</li>
-        </ul>
+        <span class="yr">2026</span>
+        <div>
+          <h3>Backend Developer, Industrial Training</h3>
+          <p class="org">Afriplex Cloud / SkillBridge Uganda</p>
+          <p>Team backend under agile delivery; API test harness, schema and seed normalisation.</p>
+        </div>
       </div>
 
       <div class="job">
-        <h3>Chief Operations Officer</h3>
-        <span class="when">Feb 2025 — present</span>
-        <p class="org">Daguha Technologies</p>
-        <ul>
-          <li>Run daily operations and chair operations meetings at a student company building a gigs
-            and marketplace platform for East Africa.</li>
-        </ul>
+        <span class="yr">2025 — present</span>
+        <div>
+          <h3>Chief Operations Officer</h3>
+          <p class="org">Daguha Technologies</p>
+          <p>Daily operations and operations meetings at a student company building a gigs and
+             marketplace platform for East Africa.</p>
+        </div>
       </div>
 
       <div class="job">
-        <h3>Student Software Engineer</h3>
-        <span class="when">May 2025 — Jan 2026</span>
-        <p class="org">Uganda Christian University</p>
-        <ul>
-          <li>Python, Java and web applications with Git and relational databases.</li>
-        </ul>
+        <span class="yr">2025 — 2026</span>
+        <div>
+          <h3>Student Software Engineer</h3>
+          <p class="org">Uganda Christian University</p>
+          <p>Python, Java and web applications with Git and relational databases.</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="skills" aria-labelledby="skills-h">
-    <div class="wrap">
-      <h2 class="label" id="skills-h">Skills</h2>
+    <section id="skills" aria-labelledby="skills-h">
+      <p class="num">04</p>
+      <h2 class="h" id="skills-h">Skills</h2>
       <div class="skillgrid">
-        <div>
-          <h3>Languages</h3>
-          <ul><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>Java</li><li>SQL</li></ul>
-        </div>
-        <div>
-          <h3>Frameworks &amp; data</h3>
-          <ul><li>Next.js</li><li>React</li><li>Node.js</li><li>Express</li><li>Supabase</li><li>MySQL</li></ul>
-        </div>
-        <div>
-          <h3>Tooling</h3>
-          <ul><li>Git</li><li>GitHub Actions</li><li>Vitest</li><li>Linux</li><li>Wireshark</li></ul>
-        </div>
+        <div><h3>Languages</h3><ul><li>TypeScript</li><li>JavaScript</li><li>Python</li><li>Java</li><li>SQL</li></ul></div>
+        <div><h3>Frameworks &amp; data</h3><ul><li>Next.js</li><li>React</li><li>Node.js</li><li>Express</li><li>Supabase</li><li>MySQL</li></ul></div>
+        <div><h3>Tooling</h3><ul><li>Git</li><li>GitHub Actions</li><li>Vitest</li><li>Linux</li><li>Wireshark</li></ul></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section aria-labelledby="edu-h">
-    <div class="wrap">
-      <h2 class="label" id="edu-h">Education &amp; recognition</h2>
+    <section id="education" aria-labelledby="edu-h">
+      <p class="num">05</p>
+      <h2 class="h" id="edu-h">Education &amp; recognition</h2>
       <div class="facts">
-        <div class="fact">
-          <h3>BSc Computer Science</h3>
-          <p>Uganda Christian University, 2025 — expected Aug 2028. CGPA 3.82/5.00 (76%, Second Class Upper).</p>
-        </div>
-        <div class="fact">
-          <h3>1st place, private leaderboard</h3>
-          <p>Amini Canopy or Crop Challenge, UCU Hackathon on Zindi — satellite imagery classification.</p>
-        </div>
-        <div class="fact">
-          <h3>Certifications</h3>
-          <p>CSX Cybersecurity Fundamentals (CSXF); Cisco CCNA Networking; IT Essentials; MTN ACE Skilling Program.</p>
-        </div>
-        <div class="fact">
-          <h3>Community</h3>
-          <p>Former President, UCU EAC Association. Attended AgentCon Mukono.</p>
-        </div>
+        <div class="fact"><h3>BSc Computer Science</h3>
+          <p>Uganda Christian University, 2025 — expected Aug 2028. CGPA 3.82/5.00 (76%, Second Class Upper).</p></div>
+        <div class="fact"><h3>1st place, private leaderboard</h3>
+          <p>Amini Canopy or Crop Challenge, UCU Hackathon on Zindi — satellite imagery classification.</p></div>
+        <div class="fact"><h3>Certifications</h3>
+          <p>CSX Cybersecurity Fundamentals (CSXF); Cisco CCNA Networking; IT Essentials; MTN ACE Skilling Program.</p></div>
+        <div class="fact"><h3>Community</h3>
+          <p>Former President, UCU EAC Association. Attended AgentCon Mukono.</p></div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <footer id="contact">
-    <div class="wrap">
-      <p class="label">Contact</p>
-      <div class="foot">
-        <div style="max-width:32rem">
-          <h2 style="font-size:clamp(1.5rem,3vw,2rem)">Looking for an internship, and glad to talk.</h2>
-          <p style="color:var(--muted);margin-top:.75rem">
-            Backend or full-stack, remote or in Kampala and Mukono. Email is fastest.
-          </p>
-        </div>
-        <nav aria-label="Contact links">
-          <a href="mailto:nyakahumacyrusp@gmail.com">Email</a>
-          <a href="https://github.com/NYAKAHUMA-cmd" target="_blank" rel="noopener">GitHub</a>
-          <a href="https://www.linkedin.com/in/nyakahuma-cyrus-peter-a437682a7/" target="_blank" rel="noopener">LinkedIn</a>
-        </nav>
+    <section id="contact" class="contact" aria-labelledby="contact-h">
+      <p class="num">06</p>
+      <h2 class="h" id="contact-h">Contact</h2>
+      <div class="prose">
+        <p>Backend or full-stack, remote or around Kampala and Mukono. Email is fastest.</p>
       </div>
-      <p class="fine">Nyakahuma Cyrus Peter · Mukono, Uganda · +256 706 195 154 · Site hand-written, no framework.</p>
-    </div>
-  </footer>
-</main>
+      <p style="margin-top:1.25rem">
+        <a class="mail" href="mailto:nyakahumacyrusp@gmail.com">nyakahumacyrusp@gmail.com</a>
+      </p>
+      <div class="row">
+        <a href="https://github.com/NYAKAHUMA-cmd" target="_blank" rel="noopener">github.com/NYAKAHUMA-cmd</a>
+        <a href="https://www.linkedin.com/in/nyakahuma-cyrus-peter-a437682a7/" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="tel:+256706195154">+256 706 195 154</a>
+      </div>
+
+      <p class="fine">
+        Nyakahuma Cyrus Peter · Mukono, Uganda. Hand-written HTML, CSS and about 40 lines of
+        JavaScript — no framework, no analytics, no cookies. Set in Inter and Newsreader.
+      </p>
+    </section>
+  </main>
+</div>
 
 <script>
-  const items = document.querySelectorAll('.reveal');
+  const links = [...document.querySelectorAll('nav a')];
+  const sections = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+  if ('IntersectionObserver' in window && sections.length) {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + e.target.id));
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    sections.forEach(s => io.observe(s));
+  }
+
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const items = document.querySelectorAll('.reveal');
   if (reduce || !('IntersectionObserver' in window)) {
     items.forEach(el => el.classList.add('in'));
   } else {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -10% 0px' });
-    items.forEach(el => io.observe(el));
+    const io2 = new IntersectionObserver((es) => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); io2.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px' });
+    items.forEach(el => io2.observe(el));
   }
 </script>
 </body>
